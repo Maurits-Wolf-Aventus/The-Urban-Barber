@@ -503,6 +503,17 @@ button.bk-stepLink:disabled{opacity:1;cursor:default;}
   font-size: 0.75rem;
 }
 
+.hd-menuCheck {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
 .hd-toggle {
   display: grid;
   place-items: center;
@@ -512,6 +523,22 @@ button.bk-stepLink:disabled{opacity:1;cursor:default;}
   background: none;
   border: 0;
   color: var(--ivory);
+  cursor: pointer;
+}
+
+.hd-menuCheck:focus-visible ~ .hd-bar .hd-toggle {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.hd-menuCheck:checked ~ .hd-bar .hd-toggleLines span:first-child {
+  top: 4.25px;
+  transform: rotate(45deg);
+}
+
+.hd-menuCheck:checked ~ .hd-bar .hd-toggleLines span:last-child {
+  top: 4.25px;
+  transform: rotate(-45deg);
 }
 
 .hd-toggleLines {
@@ -549,6 +576,7 @@ button.bk-stepLink:disabled{opacity:1;cursor:default;}
 }
 
 .hd-mobileMenu {
+  display: none;
   position: fixed;
   inset: var(--header-h) 0 0;
   overflow-y: auto;
@@ -558,8 +586,8 @@ button.bk-stepLink:disabled{opacity:1;cursor:default;}
   border-top: 1px solid rgb(232 221 200 / 0.08);
 }
 
-.hd-mobileMenu[hidden] {
-  display: none;
+.hd-menuCheck:checked ~ .hd-mobileMenu {
+  display: block;
 }
 
 .hd-mobileMenu nav {
@@ -584,8 +612,8 @@ button.bk-stepLink:disabled{opacity:1;cursor:default;}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hd-mobileMenu:not([hidden]) li,
-  .hd-mobileMenu:not([hidden]) .hd-mobileCta {
+  .hd-menuCheck:checked ~ .hd-mobileMenu li,
+  .hd-menuCheck:checked ~ .hd-mobileMenu .hd-mobileCta {
     animation: hd-menuIn 0.5s var(--ease-out) backwards;
   }
 
@@ -660,7 +688,8 @@ button.bk-stepLink:disabled{opacity:1;cursor:default;}
   }
 
   .hd-toggle,
-  .hd-mobileMenu {
+  .hd-mobileMenu,
+  .hd-menuCheck:checked ~ .hd-mobileMenu {
     display: none;
   }
 
@@ -1756,6 +1785,8 @@ button.stepLink:hover {
   box-shadow: 0 14px 28px -20px rgb(0 0 0 / 0.9);
 }
 
+.bk-option:has(.bk-radio:checked),
+.bk-barber:has(.bk-radio:checked),
 .bk-option[data-selected],
 .bk-barber[data-selected] {
   border-color: var(--gold);
@@ -1766,6 +1797,9 @@ button.stepLink:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .bk-option:has(.bk-radio:checked),
+  .bk-barber:has(.bk-radio:checked),
+  .bk-slot:has(.bk-radio:checked),
   .bk-option[data-selected],
   .bk-barber[data-selected],
   .bk-slot[data-selected] {
@@ -1911,6 +1945,7 @@ button.stepLink:hover {
   height: 1rem;
 }
 
+.bk-barber:has(.bk-radio:checked) .bk-check,
 .bk-barber[data-selected] .bk-check {
   opacity: 1;
   transform: scale(1);
@@ -2116,6 +2151,7 @@ button.stepLink:hover {
   font-variant-numeric: tabular-nums;
 }
 
+.bk-slot:has(.bk-radio:checked),
 .bk-slot[data-selected] {
   background: var(--gold);
   border-color: var(--gold);
@@ -2778,4 +2814,72 @@ button.stepLink:hover {
   color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.bk-stepPick {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.bk-step {
+  display: none;
+}
+
+#bk-step-1:checked ~ .bk-panel .bk-step[data-step="1"],
+#bk-step-2:checked ~ .bk-panel .bk-step[data-step="2"],
+#bk-step-3:checked ~ .bk-panel .bk-step[data-step="3"],
+#bk-step-4:checked ~ .bk-panel .bk-step[data-step="4"] {
+  display: block;
+}
+
+.bk-step .bk-actions {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.bk-stepLink {
+  cursor: pointer;
+}
+
+.bk-stepLink:hover {
+  color: var(--gold);
+}
+
+#bk-step-1:checked ~ .bk-progress li:nth-child(1),
+#bk-step-2:checked ~ .bk-progress li:nth-child(-n+2),
+#bk-step-3:checked ~ .bk-progress li:nth-child(-n+3),
+#bk-step-4:checked ~ .bk-progress li:nth-child(-n+4) {
+  border-top-color: var(--gold);
+}
+
+#bk-step-1:checked ~ .bk-progress li:nth-child(1) .bk-stepLink,
+#bk-step-2:checked ~ .bk-progress li:nth-child(2) .bk-stepLink,
+#bk-step-3:checked ~ .bk-progress li:nth-child(3) .bk-stepLink,
+#bk-step-4:checked ~ .bk-progress li:nth-child(4) .bk-stepLink {
+  color: var(--ivory);
+}
+
+#bk-step-1:checked ~ .bk-progress li:nth-child(1) .bk-stepNumber,
+#bk-step-2:checked ~ .bk-progress li:nth-child(2) .bk-stepNumber,
+#bk-step-3:checked ~ .bk-progress li:nth-child(3) .bk-stepNumber,
+#bk-step-4:checked ~ .bk-progress li:nth-child(4) .bk-stepNumber {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso);
+}
+
+.bk-dateInput {
+  max-width: 26rem;
+  color-scheme: dark;
+}
+
+label.btn {
+  cursor: pointer;
 }

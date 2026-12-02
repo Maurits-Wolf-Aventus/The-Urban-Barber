@@ -14,6 +14,7 @@
   <body>
     <a href="#inhoud" class="skip-link">Naar de inhoud</a>
     <header class="hd-header">
+      <input class="hd-menuCheck" id="menu-toggle" type="checkbox">
       <div class="container hd-bar">
         <a href="#home" class="hd-brand" aria-label="The Urban Barber Shop, naar de homepage">
           <img class="hd-mark" src="images/logo.png" alt="" width="72" height="54">
@@ -34,12 +35,13 @@
             <span class="hd-ctaFull">Afspraak maken</span>
             <span class="hd-ctaShort">Afspraak</span>
           </a>
-          <button type="button" class="hd-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen">
-            <span class="hd-toggleLines" data-open="false" aria-hidden="true"><span></span><span></span></span>
-          </button>
+          <label class="hd-toggle" for="menu-toggle">
+            <span class="hd-toggleLines" aria-hidden="true"><span></span><span></span></span>
+            <span class="visually-hidden">Menu</span>
+          </label>
         </div>
       </div>
-      <div id="mobiel-menu" class="hd-mobileMenu" data-menu hidden>
+      <div id="mobiel-menu" class="hd-mobileMenu">
         <nav aria-label="Mobiel menu" class="container">
           <ul>
             <li><a href="#home">Home</a></li>
@@ -206,155 +208,175 @@
             </div>
             <p class="bk-call" data-reveal style="--reveal-delay: 150ms">Liever bellen? <a href="tel:+31705633214">070 563 3214</a></p>
           </div>
-          <form class="bk-card" data-booking data-reveal style="--reveal-delay: 100ms" novalidate aria-label="Afspraak maken">
+          <div class="bk-card" data-reveal style="--reveal-delay: 100ms">
+            <input class="bk-stepPick" type="radio" name="bk-step" id="bk-step-1" checked>
+            <input class="bk-stepPick" type="radio" name="bk-step" id="bk-step-2">
+            <input class="bk-stepPick" type="radio" name="bk-step" id="bk-step-3">
+            <input class="bk-stepPick" type="radio" name="bk-step" id="bk-step-4">
             <ol class="bk-progress">
-              <li data-progress="1" data-state="current" aria-current="step">
-                <button type="button" class="bk-stepLink" data-goto="1" disabled>
+              <li>
+                <label class="bk-stepLink" for="bk-step-1">
                   <span class="bk-stepNumber">1</span>
                   <span class="bk-stepLabel">Behandeling</span>
-                </button>
+                </label>
               </li>
-              <li data-progress="2" data-state="todo">
-                <button type="button" class="bk-stepLink" data-goto="2" disabled>
+              <li>
+                <label class="bk-stepLink" for="bk-step-2">
                   <span class="bk-stepNumber">2</span>
                   <span class="bk-stepLabel">Barbier</span>
-                </button>
+                </label>
               </li>
-              <li data-progress="3" data-state="todo">
-                <button type="button" class="bk-stepLink" data-goto="3" disabled>
+              <li>
+                <label class="bk-stepLink" for="bk-step-3">
                   <span class="bk-stepNumber">3</span>
                   <span class="bk-stepLabel">Datum &amp; tijd</span>
-                </button>
+                </label>
               </li>
-              <li data-progress="4" data-state="todo">
-                <button type="button" class="bk-stepLink" data-goto="4" disabled>
+              <li>
+                <label class="bk-stepLink" for="bk-step-4">
                   <span class="bk-stepNumber">4</span>
                   <span class="bk-stepLabel">Gegevens</span>
-                </button>
+                </label>
               </li>
             </ol>
             <div class="bk-panel">
-              <h3 class="bk-stepTitle"><span class="bk-stepCount" data-step-count>Stap 1 van 4</span><span data-step-title>Kies je behandeling</span></h3>
-              <fieldset class="bk-fieldset" data-step="1">
-                <legend class="visually-hidden">Behandeling</legend>
-                <div class="bk-services">
-                  <label class="bk-option" data-choice="serviceId" data-value="heren-knippen">
-                    <input class="bk-radio" type="radio" name="serviceId" value="heren-knippen">
-                    <span class="bk-optionMain"><span class="bk-optionTitle">Heren knippen</span><span class="bk-optionMeta">30 min</span></span>
-                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
-                  </label>
-                  <label class="bk-option" data-choice="serviceId" data-value="wassen-knippen">
-                    <input class="bk-radio" type="radio" name="serviceId" value="wassen-knippen">
-                    <span class="bk-optionMain"><span class="bk-optionTitle">Wassen &amp; knippen</span><span class="bk-optionMeta">45 min</span></span>
-                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
-                  </label>
-                  <label class="bk-option" data-choice="serviceId" data-value="baard">
-                    <input class="bk-radio" type="radio" name="serviceId" value="baard">
-                    <span class="bk-optionMain"><span class="bk-optionTitle">Baard trimmen &amp; verzorgen</span><span class="bk-optionMeta">30 min</span></span>
-                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
-                  </label>
-                  <label class="bk-option" data-choice="serviceId" data-value="waxen">
-                    <input class="bk-radio" type="radio" name="serviceId" value="waxen">
-                    <span class="bk-optionMain"><span class="bk-optionTitle">Waxen</span><span class="bk-optionMeta">15 min</span></span>
-                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
-                  </label>
-                  <label class="bk-option" data-choice="serviceId" data-value="haar-kleuren">
-                    <input class="bk-radio" type="radio" name="serviceId" value="haar-kleuren">
-                    <span class="bk-optionMain"><span class="bk-optionTitle">Haar kleuren</span><span class="bk-optionMeta">1 uur</span></span>
-                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
-                  </label>
-                </div>
-              </fieldset>
-              <fieldset class="bk-fieldset" data-step="2" hidden>
-                <legend class="visually-hidden">Barbier</legend>
-                <div class="bk-barbers">
-                  <label class="bk-barber" data-choice="barberId" data-value="kevin">
-                    <input class="bk-radio" type="radio" name="barberId" value="kevin">
-                    <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/kevin.jpg" alt=""></span>
-                    <span class="bk-barberName">Kevin</span>
-                    <span class="bk-barberRole">Eigenaar &amp; Barbier</span>
-                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </label>
-                  <label class="bk-barber" data-choice="barberId" data-value="enzar">
-                    <input class="bk-radio" type="radio" name="barberId" value="enzar">
-                    <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/enzar.jpg" alt=""></span>
-                    <span class="bk-barberName">Enzar</span>
-                    <span class="bk-barberRole">Barbier</span>
-                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </label>
-                  <label class="bk-barber" data-choice="barberId" data-value="mohammed">
-                    <input class="bk-radio" type="radio" name="barberId" value="mohammed">
-                    <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/mohammed.jpg" alt=""></span>
-                    <span class="bk-barberName">Mohammed</span>
-                    <span class="bk-barberRole">Barbier</span>
-                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </label>
-                  <label class="bk-barber" data-choice="barberId" data-value="ali">
-                    <input class="bk-radio" type="radio" name="barberId" value="ali">
-                    <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/ali.jpg" alt=""></span>
-                    <span class="bk-barberName">Ali</span>
-                    <span class="bk-barberRole">Barbier</span>
-                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </label>
-                  <label class="bk-barber" data-choice="barberId" data-value="geen-voorkeur">
-                    <input class="bk-radio" type="radio" name="barberId" value="geen-voorkeur">
-                    <span class="bk-barberPhoto bk-barberAny"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.25"/><circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.25"/><path d="M8.2 16 19 3M15.8 16 5 3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span>
-                    <span class="bk-barberName">Geen voorkeur</span>
-                    <span class="bk-barberRole">Maakt niet uit wie</span>
-                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </label>
-                </div>
-              </fieldset>
-              <div class="bk-dateTime" data-step="3" hidden>
-                <div>
-                  <p class="bk-subLabel">Datum</p>
-                  <div data-calendar></div>
-                </div>
-                <fieldset class="bk-times">
-                  <legend class="bk-subLabel">Voorkeurstijd</legend>
-                  <div data-slots><p class="bk-hint">Kies eerst een datum.</p></div>
+              <div class="bk-step" data-step="1">
+                <h3 class="bk-stepTitle"><span class="bk-stepCount">Stap 1 van 4</span>Kies je behandeling</h3>
+                <fieldset class="bk-fieldset">
+                  <legend class="visually-hidden">Behandeling</legend>
+                  <div class="bk-services">
+                    <label class="bk-option">
+                      <input class="bk-radio" type="radio" name="serviceId" value="heren-knippen">
+                      <span class="bk-optionMain"><span class="bk-optionTitle">Heren knippen</span><span class="bk-optionMeta">30 min</span></span>
+                      <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                    </label>
+                    <label class="bk-option">
+                      <input class="bk-radio" type="radio" name="serviceId" value="wassen-knippen">
+                      <span class="bk-optionMain"><span class="bk-optionTitle">Wassen &amp; knippen</span><span class="bk-optionMeta">45 min</span></span>
+                      <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                    </label>
+                    <label class="bk-option">
+                      <input class="bk-radio" type="radio" name="serviceId" value="baard">
+                      <span class="bk-optionMain"><span class="bk-optionTitle">Baard trimmen &amp; verzorgen</span><span class="bk-optionMeta">30 min</span></span>
+                      <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                    </label>
+                    <label class="bk-option">
+                      <input class="bk-radio" type="radio" name="serviceId" value="waxen">
+                      <span class="bk-optionMain"><span class="bk-optionTitle">Waxen</span><span class="bk-optionMeta">15 min</span></span>
+                      <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                    </label>
+                    <label class="bk-option">
+                      <input class="bk-radio" type="radio" name="serviceId" value="haar-kleuren">
+                      <span class="bk-optionMain"><span class="bk-optionTitle">Haar kleuren</span><span class="bk-optionMeta">1 uur</span></span>
+                      <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                    </label>
+                  </div>
                 </fieldset>
+                <div class="bk-actions">
+                  <label class="btn btn-primary" for="bk-step-2">Volgende</label>
+                </div>
               </div>
-              <div class="bk-details" data-step="4" hidden>
-                <dl class="bk-summary" data-summary>
-                  <div class="bk-summaryRow"><dt>Behandeling</dt><dd data-sum="service">–</dd></div>
-                  <div class="bk-summaryRow"><dt>Barbier</dt><dd data-sum="barber">–</dd></div>
-                  <div class="bk-summaryRow"><dt>Datum</dt><dd data-sum="date">–</dd></div>
-                  <div class="bk-summaryRow"><dt>Voorkeurstijd</dt><dd data-sum="time">–</dd></div>
-                </dl>
+              <div class="bk-step" data-step="2">
+                <h3 class="bk-stepTitle"><span class="bk-stepCount">Stap 2 van 4</span>Kies je barbier</h3>
+                <fieldset class="bk-fieldset">
+                  <legend class="visually-hidden">Barbier</legend>
+                  <div class="bk-barbers">
+                    <label class="bk-barber">
+                      <input class="bk-radio" type="radio" name="barberId" value="kevin">
+                      <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/kevin.jpg" alt=""></span>
+                      <span class="bk-barberName">Kevin</span>
+                      <span class="bk-barberRole">Eigenaar &amp; Barbier</span>
+                      <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </label>
+                    <label class="bk-barber">
+                      <input class="bk-radio" type="radio" name="barberId" value="enzar">
+                      <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/enzar.jpg" alt=""></span>
+                      <span class="bk-barberName">Enzar</span>
+                      <span class="bk-barberRole">Barbier</span>
+                      <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </label>
+                    <label class="bk-barber">
+                      <input class="bk-radio" type="radio" name="barberId" value="mohammed">
+                      <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/mohammed.jpg" alt=""></span>
+                      <span class="bk-barberName">Mohammed</span>
+                      <span class="bk-barberRole">Barbier</span>
+                      <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </label>
+                    <label class="bk-barber">
+                      <input class="bk-radio" type="radio" name="barberId" value="ali">
+                      <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/ali.jpg" alt=""></span>
+                      <span class="bk-barberName">Ali</span>
+                      <span class="bk-barberRole">Barbier</span>
+                      <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </label>
+                    <label class="bk-barber">
+                      <input class="bk-radio" type="radio" name="barberId" value="geen-voorkeur">
+                      <span class="bk-barberPhoto bk-barberAny"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.25"/><circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.25"/><path d="M8.2 16 19 3M15.8 16 5 3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span>
+                      <span class="bk-barberName">Geen voorkeur</span>
+                      <span class="bk-barberRole">Maakt niet uit wie</span>
+                      <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </label>
+                  </div>
+                </fieldset>
+                <div class="bk-actions">
+                  <label class="btn btn-outline" for="bk-step-1">Vorige</label>
+                  <label class="btn btn-primary" for="bk-step-3">Volgende</label>
+                </div>
+              </div>
+              <div class="bk-step" data-step="3">
+                <h3 class="bk-stepTitle"><span class="bk-stepCount">Stap 3 van 4</span>Kies datum en tijd</h3>
+                <div class="bk-dateTime">
+                  <div>
+                    <label class="bk-subLabel" for="bk-date">Datum</label>
+                    <input class="input bk-dateInput" id="bk-date" name="date" type="date">
+                    <p class="bk-hint">Dinsdag t/m zaterdag, 9 tot 5. Maandag en zondag zijn we dicht.</p>
+                  </div>
+                  <fieldset class="bk-times">
+                    <legend class="bk-subLabel">Voorkeurstijd</legend>
+                    <div class="bk-slotGroup">
+                      <p class="bk-slotGroupLabel">Ochtend</p>
+                      <div class="bk-slots"><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="09:00">09:00</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="09:30">09:30</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="10:00">10:00</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="10:30">10:30</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="11:00">11:00</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="11:30">11:30</label></div>
+                    </div>
+                    <div class="bk-slotGroup">
+                      <p class="bk-slotGroupLabel">Middag</p>
+                      <div class="bk-slots"><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="12:00">12:00</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="12:30">12:30</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="13:00">13:00</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="13:30">13:30</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="14:00">14:00</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="14:30">14:30</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="15:00">15:00</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="15:30">15:30</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="16:00">16:00</label><label class="bk-slot"><input class="bk-radio" type="radio" name="time" value="16:30">16:30</label></div>
+                    </div>
+                    <p class="bk-hint">Dit is een voorkeur. We laten je nog weten of die tijd kan.</p>
+                  </fieldset>
+                </div>
+                <div class="bk-actions">
+                  <label class="btn btn-outline" for="bk-step-2">Vorige</label>
+                  <label class="btn btn-primary" for="bk-step-4">Volgende</label>
+                </div>
+              </div>
+              <div class="bk-step" data-step="4">
+                <h3 class="bk-stepTitle"><span class="bk-stepCount">Stap 4 van 4</span>Je gegevens</h3>
                 <div class="bk-fields">
                   <div class="field bk-full">
                     <label for="bk-name">Naam</label>
-                    <input class="input" id="bk-name" name="name" type="text" autocomplete="name" required>
+                    <input class="input" id="bk-name" name="name" type="text" autocomplete="name">
                   </div>
                   <div class="field">
                     <label for="bk-email">E-mailadres</label>
-                    <input class="input" id="bk-email" name="email" type="email" autocomplete="email" required>
+                    <input class="input" id="bk-email" name="email" type="email" autocomplete="email">
                   </div>
                   <div class="field">
                     <label for="bk-phone">Telefoonnummer</label>
-                    <input class="input" id="bk-phone" name="phone" type="tel" autocomplete="tel" required>
+                    <input class="input" id="bk-phone" name="phone" type="tel" autocomplete="tel">
                   </div>
                   <div class="field bk-full">
                     <label for="bk-note">Opmerking <span class="optional">(optioneel)</span></label>
                     <textarea class="input" id="bk-note" name="note" rows="3" maxlength="500"></textarea>
                   </div>
                 </div>
-                <p class="bk-hint">Nog geen vaste afspraak. We laten het je weten als het rond is.</p>
+                <p class="bk-hint">De site stuurt dit niet door. Bel even, dan zetten we het in de agenda.</p>
+                <div class="bk-actions">
+                  <label class="btn btn-outline" for="bk-step-3">Vorige</label>
+                  <a class="btn btn-primary" href="tel:+31705633214">Bel 070 563 3214</a>
+                </div>
               </div>
             </div>
-            <div class="honeypot" aria-hidden="true">
-              <label for="bk-website">Laat dit veld leeg</label>
-              <input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div class="bk-footer">
-              <p class="notice notice-error" data-form-error hidden></p>
-              <div class="bk-actions">
-                <button type="button" class="btn btn-outline" data-back hidden>Vorige</button>
-                <button type="submit" class="btn btn-primary" data-next>Volgende</button>
-              </div>
-            </div>
-          </form>
+          </div>
         </div>
       </section>
 
@@ -394,32 +416,29 @@
             </dl>
           </div>
           <div data-reveal style="--reveal-delay: 200ms">
-            <form class="ct-formCard" data-contact novalidate aria-labelledby="contact-form-title">
+            <div class="ct-formCard" aria-labelledby="contact-form-title">
               <h3 id="contact-form-title" class="ct-formTitle">Stuur een bericht</h3>
               <div class="ct-fields">
                 <div class="field">
                   <label for="ct-name">Naam</label>
-                  <input class="input" id="ct-name" name="name" type="text" autocomplete="name" required>
+                  <input class="input" id="ct-name" name="name" type="text" autocomplete="name">
                 </div>
                 <div class="field">
                   <label for="ct-email">E-mailadres</label>
-                  <input class="input" id="ct-email" name="email" type="email" autocomplete="email" required>
+                  <input class="input" id="ct-email" name="email" type="email" autocomplete="email">
                 </div>
                 <div class="field ct-full">
                   <label for="ct-subject">Onderwerp</label>
-                  <input class="input" id="ct-subject" name="subject" type="text" maxlength="120" required>
+                  <input class="input" id="ct-subject" name="subject" type="text" maxlength="120">
                 </div>
                 <div class="field ct-full">
                   <label for="ct-message">Bericht</label>
-                  <textarea class="input" id="ct-message" name="message" rows="5" maxlength="2000" required></textarea>
+                  <textarea class="input" id="ct-message" name="message" rows="5" maxlength="2000"></textarea>
                 </div>
               </div>
-              <div class="honeypot" aria-hidden="true">
-                <label for="ct-website">Laat dit veld leeg</label>
-                <input id="ct-website" name="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <button type="submit" class="btn btn-primary ct-submit">Bericht versturen</button>
-            </form>
+              <p class="bk-hint">De site stuurt dit niet door. Bel even, dan pakken we het op.</p>
+              <a class="btn btn-primary ct-submit" href="tel:+31705633214">Bel 070 563 3214</a>
+            </div>
           </div>
         </div>
       </section>
@@ -450,6 +469,5 @@
         </div>
       </div>
     </footer>
-    <script src="js/site.js"></script>
   </body>
 </html>

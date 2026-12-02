@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Privacyverklaring | The Urban Barber Shop</title>
-    <meta name="description" content="Wat The Urban Barber Shop doet met de gegevens die je via de site stuurt.">
+    <meta name="description" content="Wat The Urban Barber Shop wel en niet doet met je gegevens.">
     <link rel="icon" href="images/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,7 @@
   <body>
     <a href="#inhoud" class="skip-link">Naar de inhoud</a>
     <header class="hd-header">
+      <input class="hd-menuCheck" id="menu-toggle" type="checkbox">
       <div class="container hd-bar">
         <a href="index.html#home" class="hd-brand" aria-label="The Urban Barber Shop, naar de homepage">
           <img class="hd-mark" src="images/logo.png" alt="" width="72" height="54">
@@ -34,12 +35,13 @@
             <span class="hd-ctaFull">Afspraak maken</span>
             <span class="hd-ctaShort">Afspraak</span>
           </a>
-          <button type="button" class="hd-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen">
-            <span class="hd-toggleLines" data-open="false" aria-hidden="true"><span></span><span></span></span>
-          </button>
+          <label class="hd-toggle" for="menu-toggle">
+            <span class="hd-toggleLines" aria-hidden="true"><span></span><span></span></span>
+            <span class="visually-hidden">Menu</span>
+          </label>
         </div>
       </div>
-      <div id="mobiel-menu" class="hd-mobileMenu" data-menu hidden>
+      <div id="mobiel-menu" class="hd-mobileMenu">
         <nav aria-label="Mobiel menu" class="container">
           <ul>
             <li><a href="index.html#home">Home</a></li>
@@ -56,22 +58,15 @@
     <main id="inhoud">
       <article class="container pv-page">
         <h1>Privacyverklaring</h1>
-        <p class="pv-lead">The Urban Barber Shop zit op Brink 4 in Deventer. Hier staat wat we met je gegevens doen als je het formulier invult.</p>
-        <h2>Welke gegevens we ontvangen</h2>
-        <ul>
-          <li>Afspraakformulier: je naam, e-mailadres, telefoonnummer, de gekozen behandeling, barbier, datum en tijd, en eventueel je opmerking.</li>
-          <li>Contactformulier: je naam, e-mailadres, onderwerp en bericht.</li>
-        </ul>
-        <h2>Waarvoor we ze gebruiken</h2>
-        <p>Alleen om je afspraak of bericht af te handelen en je terug te bellen of te mailen. We verkopen niks door en sturen geen reclame.</p>
-        <h2>Hoe lang we ze bewaren</h2>
-        <p>Niet langer dan we nodig hebben voor die afspraak of dat bericht.</p>
-        <h2>Met wie we ze delen</h2>
-        <p>De mail gaat via een maildienst of de hosting. Die zien je gegevens alleen omdat ze de mail voor ons versturen.</p>
+        <p class="pv-lead">The Urban Barber Shop zit op Brink 4 in Deventer. De site stuurt geen formulieren door en slaat niks op.</p>
+        <h2>Wat je op de site invult</h2>
+        <p>Naam, e-mail, telefoon, behandeling of een bericht blijven in je eigen browser. Wij krijgen dat niet binnen via de site.</p>
+        <h2>Hoe je ons bereikt</h2>
+        <p>Een afspraak of vraag loopt via de telefoon: <a href="tel:+31705633214">070 563 3214</a>. We verkopen geen gegevens door en sturen geen reclame.</p>
         <h2>Cookies</h2>
         <p>Geen trackingcookies en geen advertentiecookies.</p>
         <h2>Je rechten</h2>
-        <p>Wil je je gegevens inzien, aanpassen of weg? Bel <a href="tel:+31705633214">070 563 3214</a> of gebruik het <a href="index.html#contact">contactformulier</a>. Lukt dat niet naar wens, dan kun je een klacht doen bij de Autoriteit Persoonsgegevens.</p>
+        <p>Wil je iets weten over je gegevens? Bel <a href="tel:+31705633214">070 563 3214</a>. Lukt dat niet naar wens, dan kun je een klacht doen bij de Autoriteit Persoonsgegevens.</p>
       </article>
     </main>
     <footer class="ft-footer">
@@ -99,6 +94,5 @@
         </div>
       </div>
     </footer>
-    <script src="js/site.js"></script>
   </body>
 </html>

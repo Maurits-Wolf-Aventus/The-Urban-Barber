@@ -14,6 +14,7 @@
   <body>
     <a href="#inhoud" class="skip-link">Naar de inhoud</a>
     <header class="hd-header">
+      <input class="hd-menuCheck" id="menu-toggle" type="checkbox">
       <div class="container hd-bar">
         <a href="index.html#home" class="hd-brand" aria-label="The Urban Barber Shop, naar de homepage">
           <img class="hd-mark" src="images/logo.png" alt="" width="72" height="54">
@@ -34,12 +35,13 @@
             <span class="hd-ctaFull">Afspraak maken</span>
             <span class="hd-ctaShort">Afspraak</span>
           </a>
-          <button type="button" class="hd-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen">
-            <span class="hd-toggleLines" data-open="false" aria-hidden="true"><span></span><span></span></span>
-          </button>
+          <label class="hd-toggle" for="menu-toggle">
+            <span class="hd-toggleLines" aria-hidden="true"><span></span><span></span></span>
+            <span class="visually-hidden">Menu</span>
+          </label>
         </div>
       </div>
-      <div id="mobiel-menu" class="hd-mobileMenu" data-menu hidden>
+      <div id="mobiel-menu" class="hd-mobileMenu">
         <nav aria-label="Mobiel menu" class="container">
           <ul>
             <li><a href="index.html#home">Home</a></li>
@@ -183,6 +185,5 @@
         </div>
       </div>
     </footer>
-    <script src="js/site.js"></script>
   </body>
 </html>
