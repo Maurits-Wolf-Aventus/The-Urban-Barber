@@ -1,0 +1,124 @@
+.section {
+  background:
+    radial-gradient(45% 45% at 80% 40%, rgb(122 74 34 / 0.14), rgb(122 74 34 / 0)),
+    var(--espresso);
+}
+
+.layout {
+  display: grid;
+  gap: 3rem;
+}
+
+.info {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.info dt {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.info dd {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.info address {
+  font-style: normal;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: rgb(217 164 65 / 0.45);
+  text-underline-offset: 4px;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+
+.link:hover {
+  color: var(--gold);
+  text-decoration-color: var(--gold);
+}
+
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 22rem;
+  padding-block: 0.25rem;
+}
+
+.hours li span:last-child {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.formCard {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem);
+  background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.9);
+}
+
+.formTitle {
+  font-size: 1.625rem;
+}
+
+.fields {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.submit {
+  justify-self: start;
+}
+
+.successTitle {
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.successTitle:focus {
+  outline: none;
+}
+
+.successText {
+  color: var(--text-muted);
+}
+
+.formCard > :global(.btn-outline) {
+  justify-self: start;
+}
+
+@media (min-width: 640px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 559px) {
+  .submit {
+    justify-self: stretch;
+  }
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+}

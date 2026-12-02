@@ -1,0 +1,167 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(100vh, 960px);
+  min-height: min(100svh, 960px);
+  padding-top: var(--header-h);
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--espresso);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.image,
+.video {
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video {
+    display: none;
+  }
+}
+
+/* Donkere kern achter het logo, warm licht aan de randen. */
+.media::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 48% 52% at 50% 48%, rgb(11 7 5 / 0.82), rgb(11 7 5 / 0.45) 60%, rgb(11 7 5 / 0.25)),
+    linear-gradient(to top, var(--espresso) 0%, rgb(11 7 5 / 0) 28%);
+}
+
+/* Warme lichtgloed die zacht "ademt", als lamplicht. */
+.media::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 10% 15%;
+  background: radial-gradient(closest-side, rgb(217 164 65 / 0.14), rgb(217 164 65 / 0));
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(3rem, 8vh, 5rem);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  line-height: 0;
+}
+
+.logo {
+  width: clamp(15rem, 34vw, 27.5rem);
+  height: auto;
+  filter: drop-shadow(0 10px 40px rgb(0 0 0 / 0.65));
+}
+
+.subtitle {
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  color: var(--ivory);
+  text-shadow: 0 2px 20px rgb(11 7 5 / 0.8);
+}
+
+.cta {
+  margin-top: 2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    animation: settle 3.2s var(--ease-out) backwards;
+  }
+
+  .media::before {
+    animation: breathe 7s ease-in-out infinite;
+  }
+
+  .content > * {
+    animation: rise 1.1s var(--ease-out) backwards;
+  }
+
+  .content > :nth-child(1) {
+    animation-name: logoIn;
+    animation-duration: 1.4s;
+    animation-delay: 0.15s;
+  }
+
+  .content > :nth-child(2) {
+    animation-delay: 0.55s;
+  }
+
+  .content > :nth-child(3) {
+    animation-delay: 0.75s;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+    filter: brightness(0.6);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes logoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(6px);
+  }
+}
+
+@media (max-width: 719px) {
+  .image,
+  .video {
+    object-position: 38% 50%;
+  }
+
+  .media::after {
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 48%, rgb(11 7 5 / 0.8), rgb(11 7 5 / 0.45)),
+      linear-gradient(to top, var(--espresso) 0%, rgb(11 7 5 / 0) 30%);
+  }
+
+  .cta {
+    width: 100%;
+  }
+}
