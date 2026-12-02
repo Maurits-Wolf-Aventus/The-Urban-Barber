@@ -1,18 +1,455 @@
 <!DOCTYPE html>
 <html lang="nl">
-    <link rel="stylesheet" href="stylesheet.css">
-    <head>
-        <title>Diddy barbershop</title>
-    </head>
-    <nav class="flex">
-        <a id="nav">Home</a>
-        <a id="nav">:3</a>
-        <a id="nav">About us</a>
-        <a id="nav">Gebruiker</a>
-        <img id="nav" src="User_icon.webp" alt="User icon" height="32" width="32">
-    </nav>
-    <body>
-        <h1>Urban barbershop</h1>
-        <p></p>
-    </body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Urban Barber Shop | Brink, Deventer</title>
+    <meta name="description" content="Barbershop aan de Brink in Deventer. Knippen, baard, en online een afspraak aanvragen. Dinsdag t/m zaterdag van 9 tot 5.">
+    <link rel="icon" href="images/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+  </head>
+  <body>
+    <a href="#inhoud" class="skip-link">Naar de inhoud</a>
+    <header class="hd-header">
+      <div class="container hd-bar">
+        <a href="#home" class="hd-brand" aria-label="The Urban Barber Shop, naar de homepage">
+          <img class="hd-mark" src="images/logo.png" alt="" width="72" height="54">
+          <span class="hd-wordmark"><span>The Urban</span> <span>Barber Shop</span></span>
+        </a>
+        <nav class="hd-desktopNav" aria-label="Hoofdmenu">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#diensten">Diensten</a></li>
+            <li><a href="#barbiers">Onze barbiers</a></li>
+            <li><a href="kapsels.html">Kapsels</a></li>
+            <li><a href="kapsels.html#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="hd-actions">
+          <a href="#afspraak" class="btn btn-primary hd-cta">
+            <span class="hd-ctaFull">Afspraak maken</span>
+            <span class="hd-ctaShort">Afspraak</span>
+          </a>
+          <button type="button" class="hd-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen">
+            <span class="hd-toggleLines" data-open="false" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+      <div id="mobiel-menu" class="hd-mobileMenu" data-menu hidden>
+        <nav aria-label="Mobiel menu" class="container">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#diensten">Diensten</a></li>
+            <li><a href="#barbiers">Onze barbiers</a></li>
+            <li><a href="kapsels.html">Kapsels</a></li>
+            <li><a href="kapsels.html#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <a href="#afspraak" class="btn btn-primary hd-mobileCta">Afspraak maken</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inhoud">
+      <section id="home" class="he-hero" aria-labelledby="hero-title">
+        <div class="he-media">
+          <img class="he-image fill" src="images/zaak/overzicht.jpg" alt="Binnen in de zaak, stoelen en de bakstenen muur">
+        </div>
+        <div class="container he-content">
+          <h1 id="hero-title" class="he-title">
+            <img class="he-logo" src="images/logo.png" alt="The Urban Barber Shop">
+          </h1>
+          <p class="he-subtitle">Knippen en baard, aan de Brink.</p>
+          <a href="#afspraak" class="btn btn-primary he-cta">Maak een afspraak</a>
+        </div>
+      </section>
+
+      <section id="diensten" class="section sv-section" aria-labelledby="diensten-title">
+        <div class="container sv-layout">
+          <div class="sv-media" data-reveal>
+            <div class="sv-frame">
+              <img class="sv-image fill" src="images/zaak/werkplek.jpg" alt="Werkplek met stoel en spiegel">
+            </div>
+          </div>
+          <div>
+            <div class="section-head" data-reveal>
+              <h2 id="diensten-title">Onze diensten</h2>
+            </div>
+            <ul class="sv-list">
+              <li class="sv-item" data-reveal style="--reveal-delay: 0ms">
+                <div class="sv-info">
+                  <h3 class="sv-name">Heren knippen</h3>
+                  <p class="sv-meta">30 min · Knippen zoals je het wilt, zonder poespas.</p>
+                </div>
+                <p class="sv-price" data-pending="true">Prijs nog niet bekend</p>
+                <a href="#afspraak" class="btn btn-outline btn-small sv-book" data-book data-service="heren-knippen" aria-label="Heren knippen boeken">Boek</a>
+              </li>
+              <li class="sv-item" data-reveal style="--reveal-delay: 70ms">
+                <div class="sv-info">
+                  <h3 class="sv-name">Wassen &amp; knippen</h3>
+                  <p class="sv-meta">45 min · Eerst wassen, daarna knippen.</p>
+                </div>
+                <p class="sv-price" data-pending="true">Prijs nog niet bekend</p>
+                <a href="#afspraak" class="btn btn-outline btn-small sv-book" data-book data-service="wassen-knippen" aria-label="Wassen &amp; knippen boeken">Boek</a>
+              </li>
+              <li class="sv-item" data-reveal style="--reveal-delay: 140ms">
+                <div class="sv-info">
+                  <h3 class="sv-name">Baard trimmen &amp; verzorgen</h3>
+                  <p class="sv-meta">30 min · Bijwerken en in model. Olie erbij als je dat wilt.</p>
+                </div>
+                <p class="sv-price" data-pending="true">Prijs nog niet bekend</p>
+                <a href="#afspraak" class="btn btn-outline btn-small sv-book" data-book data-service="baard" aria-label="Baard trimmen &amp; verzorgen boeken">Boek</a>
+              </li>
+              <li class="sv-item" data-reveal style="--reveal-delay: 210ms">
+                <div class="sv-info">
+                  <h3 class="sv-name">Waxen</h3>
+                  <p class="sv-meta">15 min · Wenkbrauwen of nek, tussendoor.</p>
+                </div>
+                <p class="sv-price" data-pending="true">Prijs nog niet bekend</p>
+                <a href="#afspraak" class="btn btn-outline btn-small sv-book" data-book data-service="waxen" aria-label="Waxen boeken">Boek</a>
+              </li>
+              <li class="sv-item" data-reveal style="--reveal-delay: 280ms">
+                <div class="sv-info">
+                  <h3 class="sv-name">Haar kleuren</h3>
+                  <p class="sv-meta">1 uur · Duurt langer. Prijs hangt af van je haar.</p>
+                </div>
+                <p class="sv-price" data-pending="true">Prijs nog niet bekend</p>
+                <a href="#afspraak" class="btn btn-outline btn-small sv-book" data-book data-service="haar-kleuren" aria-label="Haar kleuren boeken">Boek</a>
+              </li>
+            </ul>
+            <p class="sv-note" data-reveal>Staat het er niet bij? Bel even, dan kijken we of het kan.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="barbiers" class="section tm-section" aria-labelledby="barbiers-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <h2 id="barbiers-title">Onze barbiers</h2>
+          </div>
+          <ul class="tm-grid">
+            <li class="tm-card" data-reveal style="--reveal-delay: 0ms">
+              <div class="tm-photo"><img class="tm-image" src="images/team/kevin.jpg" alt="Portret van Kevin"></div>
+              <div class="tm-body">
+                <h3 class="tm-name">Kevin</h3>
+                <p class="tm-role">Eigenaar &amp; Barbier</p>
+                <a href="#afspraak" class="btn btn-outline btn-small tm-book" data-book data-barber="kevin">Boek bij Kevin</a>
+              </div>
+            </li>
+            <li class="tm-card" data-reveal style="--reveal-delay: 100ms">
+              <div class="tm-photo"><img class="tm-image" src="images/team/enzar.jpg" alt="Portret van Enzar"></div>
+              <div class="tm-body">
+                <h3 class="tm-name">Enzar</h3>
+                <p class="tm-role">Barbier</p>
+                <a href="#afspraak" class="btn btn-outline btn-small tm-book" data-book data-barber="enzar">Boek bij Enzar</a>
+              </div>
+            </li>
+            <li class="tm-card" data-reveal style="--reveal-delay: 200ms">
+              <div class="tm-photo"><img class="tm-image" src="images/team/mohammed.jpg" alt="Portret van Mauits"></div>
+              <div class="tm-body">
+                <h3 class="tm-name">Mauits</h3>
+                <p class="tm-role">Barbier</p>
+                <a href="#afspraak" class="btn btn-outline btn-small tm-book" data-book data-barber="mauits">Boek bij Mauits</a>
+              </div>
+            </li>
+            <li class="tm-card" data-reveal style="--reveal-delay: 300ms">
+              <div class="tm-photo"><img class="tm-image" src="images/team/ali.jpg" alt="Portret van Ali"></div>
+              <div class="tm-body">
+                <h3 class="tm-name">Ali</h3>
+                <p class="tm-role">Barbier</p>
+                <a href="#afspraak" class="btn btn-outline btn-small tm-book" data-book data-barber="ali">Boek bij Ali</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="de-zaak" class="section inn-section" aria-labelledby="zaak-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <h2 id="zaak-title">De zaak</h2>
+          </div>
+          <div class="inn-grid">
+            <figure class="inn-tile inn-large" data-reveal style="--reveal-delay: 0ms">
+              <img class="inn-image fill" src="images/zaak/ontvangstbalie.jpg" alt="Balie met het logo op de muur">
+            </figure>
+            <figure class="inn-tile" data-reveal style="--reveal-delay: 90ms">
+              <img class="inn-image fill" src="images/zaak/stoelen-bakstenen.jpg" alt="Stoelen langs de spiegels">
+            </figure>
+            <figure class="inn-tile" data-reveal style="--reveal-delay: 180ms">
+              <img class="inn-image fill" src="images/zaak/bar-wachtruimte.jpg" alt="Bank en bar in de wachtruimte">
+            </figure>
+            <figure class="inn-tile" data-reveal style="--reveal-delay: 270ms">
+              <img class="inn-image fill" src="images/zaak/sfeerbeeld.jpg" alt="Stoelen, spiegels en de vloer">
+            </figure>
+            <a href="kapsels.html" class="inn-tile inn-cta" data-reveal style="--reveal-delay: 360ms">
+              <img class="inn-image fill" src="images/kapsels/pompadour-fade.jpg" alt="">
+              <span class="inn-ctaText">
+                <span class="inn-ctaTitle">Kapsels en reviews</span>
+                <span class="inn-ctaLink">Bekijk ons werk <svg class="inn-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="afspraak" class="section bk-section" aria-labelledby="afspraak-title">
+        <div class="container">
+          <div class="bk-head">
+            <div class="section-head" data-reveal>
+              <h2 id="afspraak-title">Afspraak maken</h2>
+              <p>Zeg wat je wilt, bij wie, en wanneer het je uitkomt.</p>
+            </div>
+            <p class="bk-call" data-reveal style="--reveal-delay: 150ms">Liever bellen? <a href="tel:+31705633214">070 563 3214</a></p>
+          </div>
+          <form class="bk-card" data-booking data-reveal style="--reveal-delay: 100ms" novalidate aria-label="Afspraak maken">
+            <ol class="bk-progress">
+              <li data-progress="1" data-state="current" aria-current="step">
+                <button type="button" class="bk-stepLink" data-goto="1" disabled>
+                  <span class="bk-stepNumber">1</span>
+                  <span class="bk-stepLabel">Behandeling</span>
+                </button>
+              </li>
+              <li data-progress="2" data-state="todo">
+                <button type="button" class="bk-stepLink" data-goto="2" disabled>
+                  <span class="bk-stepNumber">2</span>
+                  <span class="bk-stepLabel">Barbier</span>
+                </button>
+              </li>
+              <li data-progress="3" data-state="todo">
+                <button type="button" class="bk-stepLink" data-goto="3" disabled>
+                  <span class="bk-stepNumber">3</span>
+                  <span class="bk-stepLabel">Datum &amp; tijd</span>
+                </button>
+              </li>
+              <li data-progress="4" data-state="todo">
+                <button type="button" class="bk-stepLink" data-goto="4" disabled>
+                  <span class="bk-stepNumber">4</span>
+                  <span class="bk-stepLabel">Gegevens</span>
+                </button>
+              </li>
+            </ol>
+            <div class="bk-panel">
+              <h3 class="bk-stepTitle"><span class="bk-stepCount" data-step-count>Stap 1 van 4</span><span data-step-title>Kies je behandeling</span></h3>
+              <fieldset class="bk-fieldset" data-step="1">
+                <legend class="visually-hidden">Behandeling</legend>
+                <div class="bk-services">
+                  <label class="bk-option" data-choice="serviceId" data-value="heren-knippen">
+                    <input class="bk-radio" type="radio" name="serviceId" value="heren-knippen">
+                    <span class="bk-optionMain"><span class="bk-optionTitle">Heren knippen</span><span class="bk-optionMeta">30 min</span></span>
+                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                  </label>
+                  <label class="bk-option" data-choice="serviceId" data-value="wassen-knippen">
+                    <input class="bk-radio" type="radio" name="serviceId" value="wassen-knippen">
+                    <span class="bk-optionMain"><span class="bk-optionTitle">Wassen &amp; knippen</span><span class="bk-optionMeta">45 min</span></span>
+                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                  </label>
+                  <label class="bk-option" data-choice="serviceId" data-value="baard">
+                    <input class="bk-radio" type="radio" name="serviceId" value="baard">
+                    <span class="bk-optionMain"><span class="bk-optionTitle">Baard trimmen &amp; verzorgen</span><span class="bk-optionMeta">30 min</span></span>
+                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                  </label>
+                  <label class="bk-option" data-choice="serviceId" data-value="waxen">
+                    <input class="bk-radio" type="radio" name="serviceId" value="waxen">
+                    <span class="bk-optionMain"><span class="bk-optionTitle">Waxen</span><span class="bk-optionMeta">15 min</span></span>
+                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                  </label>
+                  <label class="bk-option" data-choice="serviceId" data-value="haar-kleuren">
+                    <input class="bk-radio" type="radio" name="serviceId" value="haar-kleuren">
+                    <span class="bk-optionMain"><span class="bk-optionTitle">Haar kleuren</span><span class="bk-optionMeta">1 uur</span></span>
+                    <span class="bk-optionPrice" data-pending="true">Prijs nog niet bekend</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="bk-fieldset" data-step="2" hidden>
+                <legend class="visually-hidden">Barbier</legend>
+                <div class="bk-barbers">
+                  <label class="bk-barber" data-choice="barberId" data-value="kevin">
+                    <input class="bk-radio" type="radio" name="barberId" value="kevin">
+                    <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/kevin.jpg" alt=""></span>
+                    <span class="bk-barberName">Kevin</span>
+                    <span class="bk-barberRole">Eigenaar &amp; Barbier</span>
+                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </label>
+                  <label class="bk-barber" data-choice="barberId" data-value="enzar">
+                    <input class="bk-radio" type="radio" name="barberId" value="enzar">
+                    <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/enzar.jpg" alt=""></span>
+                    <span class="bk-barberName">Enzar</span>
+                    <span class="bk-barberRole">Barbier</span>
+                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </label>
+                  <label class="bk-barber" data-choice="barberId" data-value="mohammed">
+                    <input class="bk-radio" type="radio" name="barberId" value="mohammed">
+                    <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/mohammed.jpg" alt=""></span>
+                    <span class="bk-barberName">Mohammed</span>
+                    <span class="bk-barberRole">Barbier</span>
+                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </label>
+                  <label class="bk-barber" data-choice="barberId" data-value="ali">
+                    <input class="bk-radio" type="radio" name="barberId" value="ali">
+                    <span class="bk-barberPhoto"><img class="bk-barberImage fill" src="images/team/ali.jpg" alt=""></span>
+                    <span class="bk-barberName">Ali</span>
+                    <span class="bk-barberRole">Barbier</span>
+                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </label>
+                  <label class="bk-barber" data-choice="barberId" data-value="geen-voorkeur">
+                    <input class="bk-radio" type="radio" name="barberId" value="geen-voorkeur">
+                    <span class="bk-barberPhoto bk-barberAny"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.25"/><circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.25"/><path d="M8.2 16 19 3M15.8 16 5 3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span>
+                    <span class="bk-barberName">Geen voorkeur</span>
+                    <span class="bk-barberRole">Maakt niet uit wie</span>
+                    <span class="bk-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="bk-dateTime" data-step="3" hidden>
+                <div>
+                  <p class="bk-subLabel">Datum</p>
+                  <div data-calendar></div>
+                </div>
+                <fieldset class="bk-times">
+                  <legend class="bk-subLabel">Voorkeurstijd</legend>
+                  <div data-slots><p class="bk-hint">Kies eerst een datum.</p></div>
+                </fieldset>
+              </div>
+              <div class="bk-details" data-step="4" hidden>
+                <dl class="bk-summary" data-summary>
+                  <div class="bk-summaryRow"><dt>Behandeling</dt><dd data-sum="service">–</dd></div>
+                  <div class="bk-summaryRow"><dt>Barbier</dt><dd data-sum="barber">–</dd></div>
+                  <div class="bk-summaryRow"><dt>Datum</dt><dd data-sum="date">–</dd></div>
+                  <div class="bk-summaryRow"><dt>Voorkeurstijd</dt><dd data-sum="time">–</dd></div>
+                </dl>
+                <div class="bk-fields">
+                  <div class="field bk-full">
+                    <label for="bk-name">Naam</label>
+                    <input class="input" id="bk-name" name="name" type="text" autocomplete="name" required>
+                  </div>
+                  <div class="field">
+                    <label for="bk-email">E-mailadres</label>
+                    <input class="input" id="bk-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                  <div class="field">
+                    <label for="bk-phone">Telefoonnummer</label>
+                    <input class="input" id="bk-phone" name="phone" type="tel" autocomplete="tel" required>
+                  </div>
+                  <div class="field bk-full">
+                    <label for="bk-note">Opmerking <span class="optional">(optioneel)</span></label>
+                    <textarea class="input" id="bk-note" name="note" rows="3" maxlength="500"></textarea>
+                  </div>
+                </div>
+                <p class="bk-hint">Nog geen vaste afspraak. We laten het je weten als het rond is.</p>
+              </div>
+            </div>
+            <div class="honeypot" aria-hidden="true">
+              <label for="bk-website">Laat dit veld leeg</label>
+              <input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="bk-footer">
+              <p class="notice notice-error" data-form-error hidden></p>
+              <div class="bk-actions">
+                <button type="button" class="btn btn-outline" data-back hidden>Vorige</button>
+                <button type="submit" class="btn btn-primary" data-next>Volgende</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="contact" class="section ct-section" aria-labelledby="contact-title">
+        <div class="container ct-layout">
+          <div>
+            <div class="section-head" data-reveal>
+              <h2 id="contact-title">Contact</h2>
+            </div>
+            <dl class="ct-info" data-reveal style="--reveal-delay: 100ms">
+              <div>
+                <dt>Adres</dt>
+                <dd>
+                  <address>
+                    The Urban Barber Shop<br>
+                    <a class="ct-link" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Urban%20Barber%20Shop%2C%20Brink%204%2C%20Deventer" target="_blank" rel="noopener noreferrer">Brink 4, Deventer<span class="visually-hidden"> (opent Google Maps)</span></a>
+                  </address>
+                </dd>
+              </div>
+              <div>
+                <dt>Telefoon</dt>
+                <dd><a class="ct-link" href="tel:+31705633214">070 563 3214</a></dd>
+              </div>
+              <div>
+                <dt>Contactpersoon</dt>
+                <dd>Kevin, eigenaar</dd>
+              </div>
+              <div>
+                <dt>Openingstijden</dt>
+                <dd>
+                  <ul class="ct-hours">
+                    <li><span>Dinsdag t/m zaterdag</span><span>09:00–17:00</span></li>
+                    <li><span>Maandag en zondag</span><span>Gesloten</span></li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div data-reveal style="--reveal-delay: 200ms">
+            <form class="ct-formCard" data-contact novalidate aria-labelledby="contact-form-title">
+              <h3 id="contact-form-title" class="ct-formTitle">Stuur een bericht</h3>
+              <div class="ct-fields">
+                <div class="field">
+                  <label for="ct-name">Naam</label>
+                  <input class="input" id="ct-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="ct-email">E-mailadres</label>
+                  <input class="input" id="ct-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field ct-full">
+                  <label for="ct-subject">Onderwerp</label>
+                  <input class="input" id="ct-subject" name="subject" type="text" maxlength="120" required>
+                </div>
+                <div class="field ct-full">
+                  <label for="ct-message">Bericht</label>
+                  <textarea class="input" id="ct-message" name="message" rows="5" maxlength="2000" required></textarea>
+                </div>
+              </div>
+              <div class="honeypot" aria-hidden="true">
+                <label for="ct-website">Laat dit veld leeg</label>
+                <input id="ct-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn-primary ct-submit">Bericht versturen</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ft-footer">
+      <div class="container ft-grid">
+        <div class="ft-brand">
+          <img class="ft-logo" src="images/logo.png" alt="The Urban Barber Shop">
+          <a class="ft-link" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Urban%20Barber%20Shop%2C%20Brink%204%2C%20Deventer" target="_blank" rel="noopener noreferrer">Brink 4, Deventer<span class="visually-hidden"> (opent Google Maps)</span></a>
+        </div>
+        <div>
+          <h2 class="ft-title">Openingstijden</h2>
+          <ul class="ft-list">
+            <li>Dinsdag t/m zaterdag: 09:00–17:00</li>
+            <li>Maandag en zondag: gesloten</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="ft-title">Telefoon</h2>
+          <a class="ft-link" href="tel:+31705633214">070 563 3214</a>
+        </div>
+      </div>
+      <div class="container">
+        <div class="ft-bottom">
+          <p>© 2026 The Urban Barber Shop</p>
+          <a class="ft-link" href="privacyverklaring.html">Privacyverklaring</a>
+        </div>
+      </div>
+    </footer>
+    <script src="js/site.js"></script>
+  </body>
 </html>
