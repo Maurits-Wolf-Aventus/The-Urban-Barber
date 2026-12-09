@@ -155,28 +155,38 @@ ol {
   font-size: clamp(2.25rem, 4.4vw, 3.25rem);
 }
 
+/* CSS-only reveal animaties.
+   De inhoud blijft zichtbaar zonder JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
-  .js-ready [data-reveal] {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.9s var(--easeout),
-      transform 0.9s var(--easeout);
-    transition-delay: var(--revealdelay, 0ms);
+  [data-reveal] {
+    animation: reveal-in 0.9s var(--easeout) both;
+    animation-delay: var(--revealdelay, 0ms);
   }
 
-  .js-ready [data-reveal][data-revealed] {
-    opacity: 1;
-    transform: none;
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
-  .js-ready .sectionhead[data-reveal]::before {
-    transform: scaleX(0);
-    transition: transform 0.9s var(--easeout) 0.25s;
+  .sectionhead[data-reveal]::before {
+    animation: reveal-line 0.9s var(--easeout) 0.25s both;
   }
 
-  .js-ready .sectionhead[data-revealed]::before {
-    transform: scaleX(1);
+  @keyframes reveal-line {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
   }
 }
 
@@ -1071,8 +1081,8 @@ button.afspraaksteplink:disabled{opacity:1;cursor:default;}
   }
 }
 
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .js-ready .dienstmedia[data-reveal]:not([data-revealed]) .dienstimage {
+@media (min-width: 900px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .dienstmedia[data-reveal]:not([data-revealed]) .dienstimage {
     transform: scale(1.12);
   }
 }
