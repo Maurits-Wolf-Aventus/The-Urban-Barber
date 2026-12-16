@@ -1004,12 +1004,6 @@ button.afspraaksteplink:disabled{opacity:1;cursor:default;}
   white-space: nowrap;
 }
 
-.dienstprice[data-pending] {
-  font-family: var(--fontsans);
-  font-size: 0.875rem;
-  color: var(--textsubtle);
-}
-
 .dienstbook {
   min-width: 5.5rem;
 }
@@ -1842,12 +1836,6 @@ button.stepLink:hover {
   font-family: var(--fontserif);
   font-size: 1.1875rem;
   white-space: nowrap;
-}
-
-.afspraakoptionprice[data-pending] {
-  font-family: var(--fontsans);
-  font-size: 0.8125rem;
-  color: var(--textsubtle);
 }
 
 /* Stap 2 */
