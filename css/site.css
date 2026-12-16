@@ -1,2806 +1,499 @@
+/* basis voor beide pagina's */
 :root {
   --espresso: #0b0705;
-  --whiskey: #3b1f0f;
-  --cognac: #7a4a22;
+  --surface: #150d08;
   --gold: #d9a441;
   --ivory: #e8ddc8;
-
-  --surface: #150d08;
-  --surfaceraised: #1d120b;
-  --text: var(--ivory);
-  --textmuted: rgb(232 221 200 / 0.74);
-  --textsubtle: rgb(232 221 200 / 0.6);
-  --line: rgb(122 74 34 / 0.42);
-  --linestrong: rgb(122 74 34 / 0.85);
-  --goldtint: rgb(217 164 65 / 0.1);
-  --danger: #e59a7e;
-
-  --fontserif: "Fraunces", Georgia, serif;
-  --fontsans: "DM Sans", system-ui, sans-serif;
-
-  --radius: 3px;
-  --headerh: 72px;
-  --container: 1180px;
+  --muted: #e8ddc8bd;
+  --line: 1px solid #7a4a226b;
+  --border: 1px solid #7a4a22d9;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --sectiony: clamp(4.5rem, 9vw, 7rem);
-  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
-  --easeout: cubic-bezier(0.16, 1, 0.3, 1);
-  --glow: radial-gradient(closest-side, rgb(122 74 34 / 0.22), rgb(122 74 34 / 0));
+  --space: clamp(4.5rem, 9vw, 7rem);
+  --header: 72px;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-padding-top: var(--headerh);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: var(--header); }
+body, h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 body {
-  margin: 0;
-  background: var(--espresso);
-  color: var(--text);
-  font-family: var(--fontsans);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  margin: 0;
-  font-family: var(--fontserif);
-  font-weight: 500;
-  font-variation-settings: "SOFT" 60;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  color: var(--ivory);
-}
-
-p {
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img,
-video {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-::selection {
-  background: var(--gold);
-  color: var(--espresso);
-}
-
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-.container {
-  width: 100%;
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.section {
-  padding-block: var(--sectiony);
-}
-
-.sectionhead {
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.sectionhead::before {
-  content: "";
-  display: block;
-  width: 2.5rem;
-  height: 2px;
-  margin-bottom: 1.25rem;
-  background: var(--gold);
-  transform-origin: left;
-}
-
-.sectionhead h2 {
-  font-size: clamp(2.25rem, 4.4vw, 3.25rem);
-}
-
-/* CSS-only reveal animaties.
-   De inhoud blijft zichtbaar zonder JavaScript. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
-    animation: reveal-in 0.9s var(--easeout) both;
-    animation-delay: var(--revealdelay, 0ms);
-  }
-
-  @keyframes reveal-in {
-    from {
-      opacity: 0;
-      transform: translateY(28px);
-    }
-
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  .sectionhead[data-reveal]::before {
-    animation: reveal-line 0.9s var(--easeout) 0.25s both;
-  }
-
-  @keyframes reveal-line {
-    from {
-      transform: scaleX(0);
-    }
-
-    to {
-      transform: scaleX(1);
-    }
-  }
-}
-
-.sectionhead p {
-  margin-top: 0.875rem;
-  max-width: 34rem;
-  color: var(--textmuted);
-}
-
-.visuallyhidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Knoppen */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.75rem 1.5rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-family: var(--fontsans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  text-align: center;
-  white-space: nowrap;
-  transition:
-    background-color 0.3s var(--ease),
-    border-color 0.3s var(--ease),
-    color 0.3s var(--ease),
-    box-shadow 0.4s var(--ease),
-    transform 0.3s var(--easeout);
-}
-
-.btnprimary {
-  background: var(--gold);
-  color: var(--espresso);
-  box-shadow: 0 6px 20px -10px rgb(217 164 65 / 0.6);
-}
-
-.btnprimary:hover {
-  background: #e6b55a;
-  box-shadow: 0 12px 30px -10px rgb(217 164 65 / 0.65);
-  transform: translateY(-2px);
-}
-
-.btnprimary:active {
-  background: #c8923a;
-  transform: translateY(0);
-}
-
-.btnoutline {
-  background: transparent;
-  border-color: var(--linestrong);
-  color: var(--ivory);
-}
-
-.btnoutline:hover {
-  background: var(--goldtint);
-  border-color: var(--gold);
-  color: var(--gold);
-  transform: translateY(-2px);
-}
-
-.btn[disabled]:hover,
-.btn[aria-disabled="true"]:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn:hover {
-    transform: none;
-  }
-}
-
-.btnsmall {
-  min-height: 44px;
-  padding: 0.625rem 1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-}
-
-.btn[disabled],
-.btn[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Formulieren */
-
-.field {
-  display: grid;
-  gap: 0.375rem;
-}
-
-.field label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--textmuted);
-}
-
-.field .optional {
-  font-weight: 400;
-  color: var(--textsubtle);
-}
-
-.input {
-  width: 100%;
-  min-height: 48px;
-  padding: 0.75rem 0.875rem;
-  background: var(--espresso);
-  border: 1px solid var(--linestrong);
-  border-radius: var(--radius);
-  color: var(--ivory);
-  font-size: 1rem;
-  transition: border-color 0.2s var(--ease);
-}
-
-.input::placeholder {
-  color: var(--textsubtle);
-}
-
-.input:hover {
-  border-color: var(--cognac);
-}
-
-.input:focus {
-  outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 1px var(--gold);
-}
-
-.input[aria-invalid="true"] {
-  border-color: var(--danger);
-}
-
-textarea.input {
-  min-height: 7.5rem;
-  resize: vertical;
-}
-
-.fielderror {
-  font-size: 0.875rem;
-  color: var(--danger);
-}
-
-.honeypot {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.notice {
-  padding: 0.875rem 1rem;
-  border: 1px solid var(--linestrong);
-  border-left: 2px solid var(--gold);
-  background: var(--goldtint);
-  font-size: 0.9375rem;
-  color: var(--text);
-}
-
-.notice a {
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.noticeerror {
-  border-left-color: var(--danger);
-  background: rgb(229 154 126 / 0.08);
-}
-
-img.fill{position:absolute;inset:0;width:100%;height:100%;}
-[hidden]{display:none !important;}
-button.afspraaksteplink:disabled{opacity:1;cursor:default;}
-.afspraakprogress li[data-state="todo"] .afspraaksteplink:disabled{color:var(--textsubtle);}
-.afspraakprogress li[data-state="current"] .afspraaksteplink:disabled{color:var(--ivory);}
-
-/* header */
-
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  margin-bottom: calc(-1 * var(--headerh));
-  isolation: isolate;
-  border-bottom: 1px solid rgb(232 221 200 / 0.08);
-}
-
-.header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgb(11 7 5 / 0.38);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header::before {
-    background: rgb(11 7 5 / 0.94);
-  }
-}
-
-.headerbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  height: var(--headerh);
-}
-
-.headerbrand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--ivory);
-  flex-shrink: 0;
-}
-
-.headermark {
-  width: auto;
-  height: 54px;
-}
-
-.headerwordmark {
-  font-family: var(--fontserif);
-  font-weight: 600;
-  font-size: 1.0625rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1.15;
-}
-
-.headerdesktopnav {
-  display: none;
-}
-
-.headerdesktopnav ul {
-  display: flex;
-  gap: 2rem;
-}
-
-.headerdesktopnav a {
-  position: relative;
-  display: inline-block;
-  padding-block: 0.5rem;
-  font-size: 0.9375rem;
-  letter-spacing: 0.04em;
-  color: var(--textmuted);
-  transition: color 0.2s var(--ease);
-}
-
-.headerdesktopnav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.2rem;
-  height: 1px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s var(--ease);
-}
-
-.headerdesktopnav a:hover,
-.headerdesktopnav a[aria-current="page"] {
-  color: var(--ivory);
-}
-
-.headerdesktopnav a:hover::after,
-.headerdesktopnav a[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-
-.headeractions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.headercta {
-  min-height: 44px;
-  padding: 0.625rem 1.125rem;
-  font-size: 0.75rem;
-}
-
-.headermenucheck {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.headertoggle {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -0.5rem;
-  background: none;
-  border: 0;
-  color: var(--ivory);
-  cursor: pointer;
-}
-
-.headermenucheck:focus-visible ~ .headerbar .headertoggle {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-.headermenucheck:checked ~ .headerbar .headertogglelines span:first-child {
-  top: 4.25px;
-  transform: rotate(45deg);
-}
-
-.headermenucheck:checked ~ .headerbar .headertogglelines span:last-child {
-  top: 4.25px;
-  transform: rotate(-45deg);
-}
-
-.headertogglelines {
-  position: relative;
-  display: block;
-  width: 22px;
-  height: 10px;
-}
-
-.headertogglelines span {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 1.5px;
-  background: currentColor;
-  transition: transform 0.2s var(--ease), top 0.2s var(--ease);
-}
-
-.headertogglelines span:first-child {
-  top: 0;
-}
-
-.headertogglelines span:last-child {
-  top: 8.5px;
-}
-
-.headertogglelines[data-open="true"] span:first-child {
-  top: 4.25px;
-  transform: rotate(45deg);
-}
-
-.headertogglelines[data-open="true"] span:last-child {
-  top: 4.25px;
-  transform: rotate(-45deg);
-}
-
-.headermobilemenu {
-  display: none;
-  position: fixed;
-  inset: var(--headerh) 0 0;
-  overflow-y: auto;
-  background: rgb(11 7 5 / 0.88);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  backdrop-filter: blur(22px) saturate(1.4);
-  border-top: 1px solid rgb(232 221 200 / 0.08);
-}
-
-.headermenucheck:checked ~ .headermobilemenu {
-  display: block;
-}
-
-.headermobilemenu nav {
-  padding-block: 1.5rem 2.5rem;
-}
-
-.headermobilemenu li {
-  border-bottom: 1px solid var(--line);
-}
-
-.headermobilemenu li a {
-  display: flex;
-  align-items: center;
-  min-height: 60px;
-  font-family: var(--fontserif);
-  font-size: 1.625rem;
-  color: var(--ivory);
-}
-
-.headermobilemenu li a:active {
-  color: var(--gold);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .headermenucheck:checked ~ .headermobilemenu li,
-  .headermenucheck:checked ~ .headermobilemenu .headermobilecta {
-    animation: headermenuin 0.5s var(--easeout) backwards;
-  }
-
-  .headermobilemenu li:nth-child(2) {
-    animation-delay: 0.04s;
-  }
-
-  .headermobilemenu li:nth-child(3) {
-    animation-delay: 0.08s;
-  }
-
-  .headermobilemenu li:nth-child(4) {
-    animation-delay: 0.12s;
-  }
-
-  .headermobilemenu li:nth-child(5) {
-    animation-delay: 0.16s;
-  }
-
-  .headermobilemenu .headermobilecta {
-    animation-delay: 0.22s;
-  }
-}
-
-@keyframes headermenuin {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-}
-
-.headermobilecta {
-  width: 100%;
-  margin-top: 2rem;
-}
-
-.headerctashort {
-  display: none;
-}
-
-@media (max-width: 559px) {
-  .headerbar {
-    gap: 0.75rem;
-  }
-
-  .headerwordmark {
-    display: none;
-  }
-
-  .headermark {
-    height: 56px;
-  }
-
-  .headercta {
-    padding-inline: 0.875rem;
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
-  }
-
-  .headerctafull {
-    display: none;
-  }
-
-  .headerctashort {
-    display: inline;
-  }
-}
-
-@media (min-width: 1080px) {
-  .headerdesktopnav {
-    display: block;
-  }
-
-  .headertoggle,
-  .headermobilemenu,
-  .headermenucheck:checked ~ .headermobilemenu {
-    display: none;
-  }
-
-  .headercta {
-    padding-inline: 1.375rem;
-  }
-}
-
-/* hero */
-.hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: min(100vh, 960px);
-  min-height: min(100svh, 960px);
-  padding-top: var(--headerh);
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--espresso);
-}
-
-.heromedia {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.heroimage,
-.herovideo {
+  background: var(--espresso); color: var(--ivory);
+  font: 1.0625rem/1.65 var(--sans);
+}
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.fill, .teamimage {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
   object-fit: cover;
-  object-position: 50% 55%;
+}
+h1, h2, h3, .zaakctatitle {
+  font: 500 1.625rem/1.12 var(--serif);
+  letter-spacing: -0.01em;
+}
+.section { padding-block: var(--space); }
+.container { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.sectionhead, .afspraakhead, .reviewhead { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.afspraakhead .sectionhead, .reviewhead .sectionhead { margin: 0; }
+.sectionhead::before {
+  content: ""; display: block; width: 2.5rem;
+  margin-bottom: 1.25rem; border-top: 2px solid var(--gold);
+}
+.sectionhead h2 { font-size: clamp(2.25rem, 4.4vw, 3.25rem); }
+.sectionhead p, .afspraakcard .formuliertip { margin-top: 0.875rem; color: var(--muted); }
+.afspraakhead, .reviewhead {
+  display: flex; flex-wrap: wrap; gap: 1.5rem;
+  align-items: end; justify-content: space-between;
+}
+.teamrole, .footertitle, dt, .afspraakstepcount, .afspraaksublabel, .kapseleyebrow, .kapselnumber {
+  display: block; color: var(--gold);
+  font: 500 0.75rem/1.6 var(--sans);
+  text-transform: uppercase; letter-spacing: 0.16em;
+}
+.visuallyhidden, .headermenucheck, .afspraaksteppick, .afspraakradio {
+  position: absolute; overflow: hidden; clip-path: inset(50%);
+  width: 1px; height: 1px; margin: 0;
+}
+:focus-visible, .headermenucheck:focus-visible ~ .headerbar .headertoggle,
+.afspraaksteppick:focus-visible ~ .afspraakprogress, label:has(.afspraakradio:focus-visible) {
+  outline: 2px solid var(--gold); outline-offset: 3px;
 }
 
-.herovideo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* knoppen en linkjes */
+.btn, .zaakctalink, .kapselbook {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font: 600 0.75rem/1.2 var(--sans);
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--gold); min-height: 44px;
 }
+.btn {
+  justify-content: center; text-align: center;
+  min-height: 48px; padding: 0.75rem 1.5rem;
+  border: 1px solid transparent; border-radius: 3px;
+  font-size: 0.875rem; cursor: pointer;
+}
+.btnsmall, .headercta { min-height: 44px; padding: 0.625rem 1rem; font-size: 0.75rem; }
+.btnprimary, ::selection { background: var(--gold); color: var(--espresso); }
+.btnprimary { box-shadow: 0 6px 20px -10px #d9a44199; }
+.btnprimary:hover { background: #e6b55a; }
+.btnoutline { border: var(--border); color: var(--ivory); }
+.btnoutline:hover, .reviewgoogle:hover { border-color: var(--gold); background: #d9a44119; }
+.contactlink, .afspraakcall a, .kapselcall {
+  text-decoration: underline #d9a44173; text-underline-offset: 4px;
+}
+.contactlink:hover, .afspraakcall a, .kapselcall:hover, .footerlink:hover,
+.btnoutline:hover, .dienstitem:hover h3, .teamcard:hover h3 { color: var(--gold); }
 
-@media (prefers-reduced-motion: reduce) {
-  .herovideo {
-    display: none;
+/* menu bovenaan */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  margin-bottom: calc(-1 * var(--header));
+  background: #0b070561; backdrop-filter: blur(16px) saturate(1.5);
+}
+.headerbar, .headerbrand, .headeractions, .headerdesktopnav ul {
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.headerbar { height: var(--header); justify-content: space-between; }
+.headerdesktopnav, .headercta { white-space: nowrap; }
+.headermark { width: auto; }
+.headerwordmark {
+  font: 600 1.0625rem/1.15 var(--serif); text-wrap: balance;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.headerdesktopnav ul { gap: clamp(1rem, 10vw - 6rem, 2rem); }
+.headerdesktopnav a {
+  padding-block: 0.4rem; color: var(--muted);
+  font-size: 0.9375rem; letter-spacing: 0.04em;
+}
+.headerdesktopnav a:hover, .headerdesktopnav [aria-current] {
+  color: var(--ivory); border-bottom: 1px solid var(--gold);
+}
+.headertoggle, .headermobilemenu, .headerctashort { display: none; }
+@media (max-width: 1079px) {
+  .headerdesktopnav { display: none; }
+  .headertoggle {
+    display: grid; place-items: center; cursor: pointer;
+    width: 44px; height: 44px;
   }
+  .headertogglelines { display: grid; gap: 7px; }
+  .headertogglelines span { width: 22px; height: 2px; background: currentColor; }
+  .header:has(:checked) .headertogglelines { gap: 0; }
+  .header:has(:checked) .headertogglelines span:first-child { rotate: 45deg; }
+  .header:has(:checked) .headertogglelines span:last-child { rotate: -45deg; }
+  .headermenucheck:checked ~ .headermobilemenu {
+    display: block; position: absolute; inset: 100% 0 auto;
+    height: calc(100dvh - var(--header)); overflow-y: auto;
+    padding-block: 1.5rem 2.5rem; background: #0b0705f5;
+  }
+  .headermobilemenu li a {
+    display: block; border-bottom: var(--line);
+    font: 1.625rem/60px var(--serif);
+  }
+  .headermobilecta { width: 100%; margin-top: 2rem; }
 }
 
+/* grote foto bovenaan elke pagina */
+.hero, .kapselintro {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; padding-top: var(--header);
+}
+.hero { min-height: min(100svh, 960px); text-align: center; }
+.heromedia, .heromedia::after, .kapselintro::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+}
+.heroimage { object-position: 50% 55%; }
 .heromedia::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
+  z-index: 0;
   background:
-    radial-gradient(ellipse 48% 52% at 50% 48%, rgb(11 7 5 / 0.82), rgb(11 7 5 / 0.45) 60%, rgb(11 7 5 / 0.25)),
-    linear-gradient(to top, var(--espresso) 0%, rgb(11 7 5 / 0) 28%);
+    radial-gradient(35% 40%, #d9a44121, transparent),
+    radial-gradient(48% 52% at 50% 48%, #0b0705d1, #0b070573 60%, #0b070540),
+    linear-gradient(to top, var(--espresso), transparent 28%);
 }
-
-.heromedia::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: 10% 15%;
-  background: radial-gradient(closest-side, rgb(217 164 65 / 0.14), rgb(217 164 65 / 0));
-  pointer-events: none;
-}
-
-.herocontent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-block: clamp(3rem, 8vh, 5rem);
-  text-align: center;
-}
-
-.herotitle {
-  margin: 0;
-  line-height: 0;
-}
-
-.herologo {
-  width: clamp(15rem, 34vw, 27.5rem);
-  height: auto;
-  filter: drop-shadow(0 10px 40px rgb(0 0 0 / 0.65));
-}
-
+.herocontent { padding-block: clamp(3rem, 8vh, 5rem); }
+.herologo { width: clamp(15rem, 34vw, 27.5rem); margin: auto; }
 .herosubtitle {
   margin-top: 1.75rem;
-  font-family: var(--fontserif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-  color: var(--ivory);
-  text-shadow: 0 2px 20px rgb(11 7 5 / 0.8);
+  font: italic clamp(1.25rem, 2.2vw, 1.625rem)/1.65 var(--serif);
 }
-
-.herocta {
-  margin-top: 2rem;
+.herocta, .kapselclosingactions { margin-top: 2rem; }
+.kapselintro { align-items: end; min-height: calc(clamp(22rem, 58vh, 34rem) + var(--header)); }
+.kapselintroimage { z-index: -2; object-position: 50% 45%; }
+.kapselintro::after {
+  background: linear-gradient(to top, var(--espresso), #0b07058c 45%, #0b070559),
+              linear-gradient(to right, #0b070599, transparent 70%);
 }
+.kapselintrocontent { padding-block: 4rem 2.5rem; }
+.kapseleyebrow { font-size: 0.8125rem; letter-spacing: 0.24em; }
+.kapseltitle { margin-top: 0.5rem; font: 600 clamp(2.5rem, 12vw, 5.5rem)/1 var(--serif); }
+.kapsellead { margin-top: 1rem; max-width: 30rem; font-size: 1.125rem; color: var(--muted); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .heroimage {
-    animation: herosettle 3.2s var(--easeout) backwards;
-  }
-
-  .heromedia::before {
-    animation: herobreathe 7s ease-in-out infinite;
-  }
-
-  .herocontent > * {
-    animation: herorise 1.1s var(--easeout) backwards;
-  }
-
-  .herocontent > :nth-child(1) {
-    animation-name: herologoin;
-    animation-duration: 1.4s;
-    animation-delay: 0.15s;
-  }
-
-  .herocontent > :nth-child(2) {
-    animation-delay: 0.55s;
-  }
-
-  .herocontent > :nth-child(3) {
-    animation-delay: 0.75s;
-  }
-}
-
-@keyframes herosettle {
-  from {
-    transform: scale(1.1);
-    filter: brightness(0.6);
-  }
-}
-
-@keyframes herobreathe {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes herorise {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-}
-
-@keyframes herologoin {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-    filter: blur(6px);
-  }
-}
-
-@media (max-width: 719px) {
-  .heroimage,
-  .herovideo {
-    object-position: 38% 50%;
-  }
-
-  .heromedia::after {
-    background:
-      radial-gradient(ellipse 80% 45% at 50% 48%, rgb(11 7 5 / 0.8), rgb(11 7 5 / 0.45)),
-      linear-gradient(to top, var(--espresso) 0%, rgb(11 7 5 / 0) 30%);
-  }
-
-  .herocta {
-    width: 100%;
-  }
-}
-
-/* footer */
-.footer {
-  padding-top: clamp(3rem, 6vw, 4.5rem);
-  background:
-    radial-gradient(60% 80% at 50% 120%, rgb(122 74 34 / 0.2), rgb(122 74 34 / 0)),
-    var(--espresso);
-  font-size: 0.9375rem;
-  color: var(--textmuted);
-}
-
-.footergrid {
-  display: grid;
-  gap: 2.25rem;
-}
-
-.footerlogo {
-  width: 11rem;
-  height: auto;
-  margin-bottom: 1rem;
-}
-
-.footertitle {
-  margin-bottom: 0.625rem;
-  font-family: var(--fontsans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.footerlist li + li {
-  margin-top: 0.25rem;
-}
-
-.footerlink {
-  display: inline-block;
-  padding-block: 0.25rem;
-  transition: color 0.2s var(--ease);
-}
-
-.footerlink:hover {
-  color: var(--gold);
-}
-
-.footerbottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.8125rem;
-  color: var(--textsubtle);
-}
-
-@media (min-width: 760px) {
-  .footergrid {
-    grid-template-columns: 2fr 1.5fr 1fr;
-  }
-}
-
-/* diensten */
-.dienstsection {
-  background:
-    radial-gradient(55% 45% at 8% 45%, rgb(122 74 34 / 0.16), rgb(122 74 34 / 0)),
-    var(--espresso);
-}
-
-.dienstlayout {
-  display: grid;
-  gap: 4rem;
-}
-
-.dienstmedia {
-  display: none;
-}
-
-.dienstimage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 30% 50%;
-}
-
-.dienstlist {
-  border-top: 1px solid var(--line);
-}
-
+/* wat je kan boeken */
+.dienstlayout, .contactlayout { display: grid; gap: clamp(3rem, 6vw, 6rem); }
+.dienstmedia { display: none; }
+.dienstlist { border-top: var(--line); }
 .dienstitem {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding-block: 1.25rem;
-  border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr auto auto;
+  align-items: center; gap: 1.5rem;
+  padding-block: 1.25rem; border-bottom: var(--line);
 }
-
-.dienstitem::before {
-  content: "";
-  position: absolute;
-  inset: 0 -1rem;
-  z-index: -1;
-  background: linear-gradient(to right, rgb(217 164 65 / 0.08), rgb(217 164 65 / 0));
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-
-.dienstitem:hover::before {
-  opacity: 1;
-}
-
-.dienstname {
-  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
-  line-height: 1.2;
-  transition:
-    color 0.3s var(--ease),
-    transform 0.4s var(--easeout);
-}
-
-.dienstitem:hover .dienstname {
-  color: var(--gold);
-  transform: translateX(6px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dienstitem:hover .dienstname {
-    transform: none;
-  }
-}
-
+.dienstname { font-size: clamp(1.375rem, 2.2vw, 1.625rem); line-height: 1.2; }
 .dienstmeta {
-  margin-top: 0.25rem;
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  color: var(--textsubtle);
+  margin-top: 0.25rem; color: var(--muted);
+  font-size: 0.875rem; letter-spacing: 0.04em;
 }
+.dienstprice { font: 1.375rem/1.65 var(--serif); white-space: nowrap; }
+.dienstbook { min-width: 5.5rem; }
+.dienstnote, .afspraakcall, .footer { color: var(--muted); font-size: 0.9375rem; }
+.dienstnote, .reviewnote { margin-top: 1.5rem; }
 
-.dienstprice {
-  font-family: var(--fontserif);
-  font-size: 1.375rem;
-  color: var(--ivory);
-  white-space: nowrap;
-}
-
-.dienstbook {
-  min-width: 5.5rem;
-}
-
-.dienstnote {
-  margin-top: 1.5rem;
-  font-size: 0.9375rem;
-  color: var(--textmuted);
-}
-
-@media (max-width: 559px) {
-  .dienstitem {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "info book"
-      "price book";
-    gap: 0.25rem 1rem;
-  }
-
-  .dienstinfo {
-    grid-area: info;
-  }
-
-  .dienstprice {
-    grid-area: price;
-  }
-
-  .dienstbook {
-    grid-area: book;
-  }
-}
-
-@media (min-width: 900px) {
-  .dienstlayout {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(3rem, 6vw, 6rem);
-    align-items: stretch;
-  }
-
-  .dienstmedia {
-    display: block;
-    position: relative;
-    min-height: 32rem;
-    margin: 0 1rem 1rem 0;
-  }
-
-  .dienstmedia::before {
-    content: "";
-    position: absolute;
-    inset: 1rem -1rem -1rem 1rem;
-    border: 1px solid rgb(217 164 65 / 0.35);
-  }
-
-  .dienstframe {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9);
-  }
-
-  .dienstimage {
-    position: absolute;
-    inset: 0;
-    transition: transform 1.6s var(--easeout);
-  }
-
-  .dienstmedia:hover .dienstimage {
-    transform: scale(1.04);
-  }
-}
-
-@media (min-width: 900px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .dienstmedia[data-reveal]:not([data-revealed]) .dienstimage {
-    transform: scale(1.12);
-  }
-}
-
-/* team */
+/* foto's van de barbiers, de zaak en de kapsels */
 .teamsection {
-  background:
-    radial-gradient(50% 40% at 85% 30%, rgb(122 74 34 / 0.16), rgb(122 74 34 / 0)),
-    linear-gradient(to bottom, var(--espresso), var(--surface) 22%, var(--surface) 78%, var(--espresso));
+  background: radial-gradient(50% 40% at 85% 30%, #7a4a2229, transparent),
+              linear-gradient(var(--espresso), var(--surface) 22% 78%, var(--espresso));
 }
-
-.teamgrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 1rem;
+.teamgrid, .zaakgrid, .kapselgallery, .afspraakbarbers {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem;
 }
-
-.teamcard {
-  display: flex;
-  flex-direction: column;
+.teamgrid { gap: 2rem 1rem; }
+.teamphoto, .zaaktile, .kapselcard {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 10px; box-shadow: 0 24px 50px -30px #000e;
+  outline: var(--line); outline-offset: -1px;
 }
-
-.teamphoto {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--espresso);
-  box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.95);
+.teamphoto { aspect-ratio: 3 / 4; border-radius: 3px; }
+.teamimage, .zaakimage { filter: saturate(0.92) brightness(0.91); }
+.teambody, .teambook { margin-top: 1rem; }
+.zaakgrid { grid-auto-rows: clamp(9rem, 38vw, 13rem); }
+.zaaklarge { grid-area: span 2 / span 2; }
+.zaakcta .zaakimage, .kapselimage { object-position: 50% 28%; }
+.zaakctatext, .kapselcaption {
+  position: absolute; inset: auto 0 0;
+  display: grid; gap: 0.15rem; padding: clamp(0.875rem, 3vw, 1.5rem);
+  background: linear-gradient(to top, #0b0705ed, #0b070599 55%, transparent);
 }
-
-.teamphoto::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--line);
-  border-radius: inherit;
-  background: linear-gradient(to top, rgb(11 7 5 / 0.55), rgb(11 7 5 / 0) 45%);
-  transition:
-    border-color 0.4s var(--ease),
-    opacity 0.4s var(--ease);
-}
-
-.teamimage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition:
-    transform 1.2s var(--easeout),
-    filter 0.6s var(--ease);
-  filter: saturate(0.9) brightness(0.92);
-}
-
-.teamcard:hover .teamimage {
-  transform: scale(1.06);
-  filter: saturate(1) brightness(1);
-}
-
-.teamcard:hover .teamphoto::after {
-  border-color: rgb(217 164 65 / 0.7);
-  opacity: 0.85;
-}
-
-.teambody {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex: 1;
-  padding-top: 1rem;
-}
-
-.teamname {
-  font-size: 1.625rem;
-  transition: color 0.3s var(--ease);
-}
-
-.teamcard:hover .teamname {
-  color: var(--gold);
-}
-
-.teamrole {
-  margin-top: 0.125rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.teambook {
-  margin-top: 1rem;
-}
-
-@media (max-width: 559px) {
-  .teambook {
-    width: 100%;
-    padding-inline: 0.5rem;
-    letter-spacing: 0.06em;
-    white-space: normal;
-  }
-}
-
-@media (min-width: 1000px) {
-  .teamgrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.75rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .teamimage {
-    transition: none;
-  }
-
-  .teamcard:hover .teamimage {
-    transform: none;
-  }
-}
-
-/* zaak */
-.zaaksection {
-  background:
-    radial-gradient(50% 40% at 15% 60%, rgb(122 74 34 / 0.14), rgb(122 74 34 / 0)),
-    var(--espresso);
-}
-
-.zaakgrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: clamp(9rem, 38vw, 13rem);
-  gap: 0.75rem;
-}
-
-.zaaktile {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.95);
-}
-
-.zaaktile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--line);
-  border-radius: inherit;
-  pointer-events: none;
-  transition: border-color 0.4s var(--ease);
-}
-
-.zaakimage {
-  object-fit: cover;
-  transition:
-    transform 1.4s var(--easeout),
-    filter 0.6s var(--ease);
-  filter: saturate(0.92) brightness(0.9);
-}
-
-.zaaktile:hover .zaakimage {
-  transform: scale(1.06);
-  filter: saturate(1) brightness(1);
-}
-
-.zaaktile:hover::after {
-  border-color: rgb(217 164 65 / 0.6);
-}
-
-.zaaklarge {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-.zaakcta {
-  display: flex;
-  align-items: flex-end;
-  isolation: isolate;
-}
-
-.zaakcta .zaakimage {
-  z-index: -2;
-  object-position: 50% 25%;
-}
-
-.zaakcta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to top, rgb(11 7 5 / 0.92), rgb(11 7 5 / 0.25) 70%);
-}
-
-.zaakctatext {
-  display: grid;
-  gap: 0.25rem;
-  padding: clamp(0.875rem, 3vw, 1.5rem);
-}
-
-.zaakctatitle {
-  font-family: var(--fontserif);
-  font-size: clamp(1.25rem, 4vw, 1.625rem);
-  font-weight: 500;
-  font-variation-settings: "SOFT" 60;
-  line-height: 1.15;
-  color: var(--ivory);
-}
-
-.zaakctalink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.zaakchevron {
-  width: 0.875rem;
-  height: 0.875rem;
-  transition: transform 0.4s var(--easeout);
-}
-
-.zaakcta:hover .zaakchevron {
-  transform: translateX(4px);
-}
-
-@media (min-width: 900px) {
-  .zaakgrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: 15rem;
-    gap: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zaaktile:hover .zaakimage,
-  .zaakcta:hover .zaakchevron {
-    transform: none;
-  }
+.zaakctatext { background: linear-gradient(to top, #0b0705eb, #0b070540); }
+.zaakctatitle { font-size: clamp(1.125rem, 5vw, 1.625rem); }
+.zaakctalink { min-height: 0; line-height: 1.6; }
+.zaakctalink::after, .kapselbook::after { content: "›"; font-size: 1.125rem; }
+.kapselgallerysection { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.kapselcard { aspect-ratio: 4 / 5; }
+.kapselitem:first-child { grid-column: span 2; }
+.kapselitem:first-child .kapselcard { aspect-ratio: 1; }
+.kapselcaption { padding-top: 3.5rem; }
+.kapselname { font-size: clamp(1.25rem, 3.6vw, 1.875rem); }
+.kapselbook { justify-self: start; }
+.kapselbook::before { content: ""; position: absolute; inset: 0; }
+.kapselclosing { text-align: center; background: radial-gradient(45% 60%, #d9a44119, transparent); }
+.kapselclosingtitle { font-size: clamp(2rem, 4.4vw, 3rem); }
+.kapselclosingactions {
+  display: flex; flex-wrap: wrap; gap: 1rem 1.5rem;
+  align-items: center; justify-content: center;
 }
 
 /* reviews */
-.reviewsection {
-  background:
-    radial-gradient(45% 40% at 50% 60%, rgb(122 74 34 / 0.14), rgb(122 74 34 / 0)),
-    var(--espresso);
-}
-
-.reviewhead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.reviewhead .sectionhead {
-  margin-bottom: 0;
-}
-
+.reviewgoogle, .reviewauthor { display: flex; align-items: center; gap: 0.75rem; }
 .reviewgoogle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.875rem;
   padding: 0.75rem 1.25rem 0.75rem 0.875rem;
-  border: 1px solid var(--linestrong);
-  border-radius: 999px;
-  background: rgb(232 221 200 / 0.03);
-  transition:
-    border-color 0.3s var(--ease),
-    background-color 0.3s var(--ease);
+  border: var(--border); border-radius: 2rem;
 }
-
-.reviewgoogle:hover {
-  border-color: var(--gold);
-  background: var(--goldtint);
-}
-
-.reviewgoogleicon {
-  width: 1.75rem;
-  height: 1.75rem;
-  flex-shrink: 0;
-}
-
-.reviewgooglelabel {
-  display: block;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  line-height: 1.3;
-}
-
-.reviewgooglelink {
-  display: block;
-  font-size: 0.8125rem;
-  color: var(--gold);
-}
-
-.reviewscroller:focus-visible {
-  outline-offset: 6px;
-}
-
-.reviewgrid {
-  display: grid;
-  gap: 1rem;
-}
-
-.reviewitem {
-  display: flex;
-}
-
+.reviewgoogleicon { width: 1.75rem; }
+.reviewgooglelabel, .reviewname { display: block; font-size: 0.9375rem; font-weight: 600; }
+.reviewgooglelink { display: block; color: var(--gold); font-size: 0.8125rem; }
+.reviewgrid { display: grid; gap: 1.25rem; grid-template-columns: 1fr 1fr; }
 .reviewcard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-  width: 100%;
-  margin: 0;
-  padding: 1.5rem;
-  background: linear-gradient(160deg, var(--surfaceraised), var(--surface));
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 20px 40px -30px rgb(0 0 0 / 0.9);
-  transition:
-    transform 0.5s var(--easeout),
-    border-color 0.4s var(--ease),
-    box-shadow 0.5s var(--ease);
+  display: grid; align-content: start; gap: 0.875rem;
+  padding: 1.5rem; height: 100%;
+  background: linear-gradient(160deg, #1d120b, var(--surface));
+  border: var(--line); border-radius: 10px;
+  box-shadow: 0 30px 60px -36px #000e;
+}
+.reviewavatar, .afspraakcheck {
+  display: grid; place-items: center;
+  aspect-ratio: 1; border-radius: 50%; flex-shrink: 0;
+}
+.reviewavatar { width: 2.75rem; font-weight: 600; }
+.reviewcardicon { margin-left: auto; width: 1.125rem; }
+.reviewstars { font-size: 1.125rem; line-height: 1; letter-spacing: 2px; color: var(--gold); }
+.reviewstaroff { color: #e8ddc82e; }
+.reviewquote { font-size: 1rem; color: var(--muted); }
+.reviewdate, .reviewnote, .afspraakoptionmeta, .afspraakslotgrouplabel {
+  display: block; font-size: 0.8125rem; color: var(--muted);
 }
 
-.reviewcard:hover {
-  transform: translateY(-4px);
-  border-color: rgb(217 164 65 / 0.45);
-  box-shadow: 0 28px 50px -28px rgb(0 0 0 / 0.95);
+/* zelfde glas voor afspraak en contact, alleen de foto wisselt */
+.formuliersectie {
+  --foto: url("../images/zaak/stoelen-bakstenen.jpg");
+  --shine: inset 1px 1px 1px #fff5, inset -1px -1px 1px #fff2;
+  --glass: linear-gradient(155deg, #fff3, #fff1);
+  background: linear-gradient(var(--espresso), transparent 30% 70%, var(--espresso)),
+              linear-gradient(105deg, #0b0705ed 10%, #0b070580 45%, transparent 85%),
+              var(--foto) center / cover;
+}
+#contact { --foto: url("../images/zaak/bar-wachtruimte.jpg"); }
+.formuliersectie .container { max-width: 42rem; }
+.formulier {
+  padding: clamp(1rem, 3vw, 2rem); border-radius: 2rem;
+  background: linear-gradient(135deg, #fff2, transparent 50%), #130e0a80;
+  backdrop-filter: blur(15px) saturate(1.35);
+  box-shadow: var(--shine), 0 24px 60px #0006;
+  color: #fffaf3; --muted: #fffaf3cf;
 }
 
-.reviewauthor {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.formulier h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+
+/* bij de volgende stap schuift het vakje z'n eigen breedte op */
+.afspraakprogress {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-radius: 3rem; background: #100a0866; margin-bottom: 1.75rem;
+}
+.afspraakprogress::before {
+  content: ""; position: absolute; z-index: -1;
+  width: 25%; height: 100%; border-radius: inherit;
+  background: var(--glass); box-shadow: var(--shine), 0 3px 8px #0003;
+}
+#afspraakstep2:checked ~ ol::before { transform: translateX(100%); }
+#afspraakstep3:checked ~ ol::before { transform: translateX(200%); }
+#afspraakstep4:checked ~ ol::before { transform: translateX(300%); }
+.afspraaksteplink {
+  display: grid; place-items: center; min-height: 44px;
+  font-size: 0.875rem; font-weight: 500; cursor: pointer;
+}
+.afspraakstepnumber { display: none; }
+
+/* de stappen liggen op elkaar zodat de knoppen op hun plek blijven */
+.afspraakpanel { display: grid; grid-template-columns: minmax(0, 1fr); }
+.afspraakstep {
+  grid-area: 1 / 1; visibility: hidden; opacity: 0;
+  display: flex; flex-direction: column;
+}
+#afspraakstep1:checked ~ .afspraakpanel [data-step="1"],
+#afspraakstep2:checked ~ .afspraakpanel [data-step="2"],
+#afspraakstep3:checked ~ .afspraakpanel [data-step="3"],
+#afspraakstep4:checked ~ .afspraakpanel [data-step="4"] { visibility: visible; opacity: 1; }
+.afspraaksteptitle { margin-bottom: 1.25rem; }
+.afspraakstepcount { margin-bottom: 0.375rem; color: #f7ce89; }
+.afspraakactions { display: flex; gap: 0.75rem; margin-top: auto; padding-top: 1.5rem; }
+.formulier .btn {
+  border: none; border-radius: 3rem; box-shadow: var(--shine);
+  font-size: 1rem; text-transform: none; letter-spacing: normal;
+}
+.formulier .btnoutline { background: var(--glass); }
+.formulier .btnprimary {
+  margin-left: auto; min-width: 10rem;
+  background: linear-gradient(#ffdc99, #eab350);
 }
 
-.reviewavatar {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex-shrink: 0;
-  border-radius: 50%;
-  font-weight: 600;
-  font-size: 1.125rem;
-  color: var(--ivory);
+/* behandeling, barbier en tijd kiezen */
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+fieldset label {
+  position: relative; cursor: pointer;
+  border-radius: 1.25rem; background: #ffffff0f;
+}
+fieldset label:hover { background: #ffffff1f; }
+label:has(.afspraakradio:checked) { background: var(--glass); box-shadow: var(--shine); }
+.afspraakfieldset { display: grid; flex: 1; }
+.afspraakservices { display: grid; gap: 0.5rem; }
+.afspraakoption {
+  display: flex; align-items: center; gap: 0.875rem;
+  padding: 0.75rem 1rem;
+}
+.afspraakoption::after {
+  content: ""; flex: 0 0 1.125rem; aspect-ratio: 1;
+  border-radius: 50%; box-shadow: inset 0 0 0 1.5px #fff5;
+}
+.afspraakoption:has(:checked)::after { background: #ffce79; box-shadow: inset 0 0 0 4px #fff6; }
+.afspraakoptiontitle, .afspraakbarbername { display: block; font-weight: 500; line-height: 1.3; }
+.afspraakoptionprice { margin-left: auto; font-weight: 600; white-space: nowrap; }
+.afspraakbarbers { grid-template-rows: 1fr 1fr auto; }
+.afspraakbarber {
+  display: flex; flex-direction: column; justify-content: center;
+  padding-bottom: 0.875rem; text-align: center; font-size: 1rem;
+}
+.afspraakbarberphoto {
+  position: relative; flex: 1; min-height: 7rem;
+  margin-bottom: 0.75rem; border-radius: 1.25rem 1.25rem 0 0; overflow: hidden;
+}
+.afspraakbarberimage { object-position: 50% 22%; }
+.afspraakbarberrole { font-size: 0.75rem; color: var(--muted); }
+.afspraakbarbers > :last-child { grid-column: 1 / -1; padding-top: 0.875rem; }
+.afspraakcheck {
+  position: absolute; top: 0.75rem; right: 0.75rem;
+  width: 1.5rem; background: #ffce79; color: var(--espresso);
+}
+.afspraakradio:not(:checked) ~ .afspraakcheck { display: none; }
+.afspraaksublabel { margin-bottom: 0.5rem; color: var(--ivory); }
+.afspraakslotgrouplabel { margin: 0.5rem 0; }
+.afspraakslots { display: grid; gap: 0.5rem; grid-template-columns: repeat(3, 1fr); }
+.afspraakslotgroup + .afspraakslotgroup .afspraakslots { grid-template-columns: repeat(5, 1fr); }
+.afspraakslot { display: grid; place-items: center; min-height: 44px; font-size: 0.875rem; }
+.afspraakslot:has(.afspraakradio:checked) { background: #ffce79; color: var(--espresso); }
+
+/* contact en invulvelden */
+.contactinfo, .contactformcard { display: grid; gap: 1.5rem; }
+.contactinfo { text-shadow: 0 1px 5px #000; }
+.contactinfo dt { margin-bottom: 0.25rem; }
+address { font-style: normal; }
+.contacthours li {
+  display: flex; justify-content: space-between; gap: 1rem;
+  max-width: 22rem; padding-block: 0.25rem;
+}
+.kapselcall, .optional { color: var(--muted); }
+.velden, .afspraakdatetime { display: grid; gap: 1.25rem; }
+.helebreedte { grid-column: 1 / -1; }
+.field { display: grid; gap: 0.375rem; min-width: 0; }
+.field label, .formuliertip { font-size: 0.875rem; color: var(--muted); }
+.input {
+  width: 100%; min-width: 0; padding: 0.75rem 0.875rem;
+  border: 0; border-radius: 1rem; color-scheme: dark;
+  background: #100a0859; box-shadow: inset 0 1px 4px #0002;
+  color: inherit; font: 1rem/1.65 var(--sans);
+}
+.input:focus { outline: none; box-shadow: var(--shine), 0 0 0 2px #ffce7980; }
+textarea { min-height: 7.5rem; resize: vertical; }
+
+/* onderaan beide pagina's */
+.footer { padding-top: clamp(3rem, 6vw, 4.5rem); }
+.footergrid { display: grid; gap: 2.25rem; }
+.footerlogo { width: 11rem; margin-bottom: 1rem; }
+.footertitle { margin-bottom: 0.625rem; }
+.footerbottom {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-block: 1.5rem; border-top: var(--line);
+  font-size: 0.8125rem; color: var(--muted);
 }
 
-.reviewwho {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.reviewname {
-  font-weight: 600;
-  font-size: 0.9375rem;
-  line-height: 1.3;
-}
-
-.reviewdate {
-  font-size: 0.8125rem;
-  color: var(--textsubtle);
-}
-
-.reviewcardicon {
-  width: 1.125rem;
-  height: 1.125rem;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.reviewstars {
-  display: inline-flex;
-  gap: 2px;
-}
-
-.reviewstars svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-
-.reviewstaron {
-  color: var(--gold);
-}
-
-.reviewstaroff {
-  color: rgb(232 221 200 / 0.18);
-}
-
-.reviewquote {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--textmuted);
-}
-
-.reviewnote {
-  margin-top: 1.5rem;
-  font-size: 0.8125rem;
-  color: var(--textsubtle);
-}
-
-@media (max-width: 699px) {
+/* op je telefoon */
+@media (max-width: 719px) {
+  .heroimage { object-position: 38% 50%; }
+  .heromedia::after {
+    background: radial-gradient(80% 45% at 50% 48%, #0b0705cc, #0b070573),
+                linear-gradient(to top, var(--espresso), transparent 30%);
+  }
+  .herocta { width: 100%; }
   .reviewscroller {
-    margin-inline: calc(-1 * var(--gutter));
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
   }
-
-  .reviewscroller::-webkit-scrollbar {
-    display: none;
-  }
-
   .reviewgrid {
-    grid-auto-flow: column;
-    grid-auto-columns: 84%;
+    grid-template-columns: none; grid-auto-columns: 84%; grid-auto-flow: column;
     padding: 0.5rem var(--gutter) 1rem;
   }
-
-  .reviewitem {
-    scroll-snap-align: start;
-  }
+  .reviewitem { scroll-snap-align: start; }
 }
-
-@media (min-width: 700px) {
-  .reviewgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-}
-
-@media (min-width: 1000px) {
-  .reviewgrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reviewcard:hover {
-    transform: none;
-  }
-}
-
-/* afspraak */
-/* Sectie */
-
-.afspraaksection {
-  padding-block: calc(var(--sectiony) * 1.4);
-  background:
-    radial-gradient(50% 35% at 50% 45%, rgb(217 164 65 / 0.08), rgb(217 164 65 / 0)),
-    linear-gradient(
-      to bottom,
-      var(--espresso) 0%,
-      #22120a 9%,
-      var(--whiskey) 24%,
-      var(--whiskey) 76%,
-      #22120a 91%,
-      var(--espresso) 100%
-    );
-}
-
-.afspraakhead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.afspraakhead .sectionhead {
-  margin-bottom: 0;
-}
-
-.afspraakhead .sectionhead p {
-  color: rgb(232 221 200 / 0.8);
-}
-
-.afspraakcall {
-  font-size: 0.9375rem;
-  color: rgb(232 221 200 / 0.8);
-}
-
-.afspraakcall a {
-  color: var(--gold);
-  font-weight: 500;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: rgb(217 164 65 / 0.4);
-  text-underline-offset: 4px;
-}
-
-.afspraakcall a:hover {
-  text-decoration-color: var(--gold);
-}
-
-/* Kaart */
-
-.afspraakcard {
-  background: var(--espresso);
-  border: 1px solid rgb(122 74 34 / 0.7);
-  border-radius: 10px;
-  padding: clamp(1.25rem, 3.5vw, 2.5rem);
-  box-shadow:
-    0 40px 80px -40px rgb(0 0 0 / 0.85),
-    0 0 0 1px rgb(217 164 65 / 0.05) inset;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .afspraakpanel {
-    animation: afspraakstepin 0.55s var(--easeout) backwards;
-  }
-}
-
-@keyframes afspraakstepin {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-.afspraakunavailable {
-  margin-bottom: 1.75rem;
-}
-
-/* Voortgang */
-
-.afspraakprogress {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-  counter-reset: step;
-}
-
-.afspraakprogress li {
-  border-top: 2px solid var(--line);
-  padding-top: 0.75rem;
-}
-
-.afspraakprogress li[data-state="current"],
-.afspraakprogress li[data-state="done"] {
-  border-top-color: var(--gold);
-}
-
-.afspraaksteplink {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 32px;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--textsubtle);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: left;
-}
-
-button.stepLink:hover {
-  color: var(--gold);
-}
-
-.afspraakprogress li[data-state="current"] .afspraaksteplink {
-  color: var(--ivory);
-}
-
-.afspraakprogress li[data-state="done"] .afspraaksteplink {
-  color: var(--textmuted);
-}
-
-.afspraakstepnumber {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 1.625rem;
-  height: 1.625rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  letter-spacing: 0;
-}
-
-.afspraakstepnumber svg {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-.afspraakprogress li[data-state="current"] .afspraakstepnumber {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--espresso);
-}
-
-.afspraakprogress li[data-state="done"] .afspraakstepnumber {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* Stappen */
-
-.afspraakpanel {
-  min-height: 16rem;
-}
-
-.afspraaksteptitle {
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.625rem, 3vw, 2rem);
-}
-
-.afspraaksteptitle:focus {
-  outline: none;
-}
-
-.afspraakstepcount {
-  display: block;
-  margin-bottom: 0.375rem;
-  font-family: var(--fontsans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.afspraakfieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.afspraakradio {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  pointer-events: none;
-}
-
-.afspraakoption,
-.afspraakbarber,
-.afspraakslot {
-  position: relative;
-  cursor: pointer;
-  border: 1px solid var(--linestrong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition:
-    border-color 0.25s var(--ease),
-    background-color 0.25s var(--ease),
-    color 0.25s var(--ease),
-    box-shadow 0.3s var(--ease),
-    transform 0.35s var(--easeout);
-}
-
-.afspraakoption:hover,
-.afspraakbarber:hover,
-.afspraakslot:hover {
-  border-color: var(--cognac);
-  background: var(--surfaceraised);
-}
-
-.afspraakoption:hover,
-.afspraakbarber:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px -20px rgb(0 0 0 / 0.9);
-}
-
-.afspraakoption:has(.afspraakradio:checked),
-.afspraakbarber:has(.afspraakradio:checked),
-.afspraakoption[data-selected],
-.afspraakbarber[data-selected] {
-  border-color: var(--gold);
-  background: var(--goldtint);
-  box-shadow:
-    inset 0 0 0 1px var(--gold),
-    0 10px 30px -18px rgb(217 164 65 / 0.55);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .afspraakoption:has(.afspraakradio:checked),
-  .afspraakbarber:has(.afspraakradio:checked),
-  .afspraakslot:has(.afspraakradio:checked),
-  .afspraakoption[data-selected],
-  .afspraakbarber[data-selected],
-  .afspraakslot[data-selected] {
-    animation: afspraakpick 0.4s var(--easeout);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .afspraakoption:hover,
-  .afspraakbarber:hover {
-    transform: none;
-  }
-}
-
-@keyframes afspraakpick {
-  40% {
-    transform: scale(0.97);
-  }
-}
-
-.afspraakoption:has(.afspraakradio:focus-visible),
-.afspraakbarber:has(.afspraakradio:focus-visible),
-.afspraakslot:has(.afspraakradio:focus-visible) {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-/* Stap 1 */
-
-.afspraakservices {
-  display: grid;
-  gap: 0.625rem;
-}
-
-.afspraakoption {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 4.25rem;
-  padding: 0.875rem 1.125rem;
-}
-
-.afspraakoptionmain {
-  display: grid;
-}
-
-.afspraakoptiontitle {
-  font-family: var(--fontserif);
-  font-size: 1.3125rem;
-  line-height: 1.2;
-}
-
-.afspraakoptionmeta {
-  font-size: 0.8125rem;
-  color: var(--textsubtle);
-}
-
-.afspraakoptionprice {
-  margin-left: auto;
-  font-family: var(--fontserif);
-  font-size: 1.1875rem;
-  white-space: nowrap;
-}
-
-/* Stap 2 */
-
-.afspraakbarbers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.afspraakbarber {
-  display: flex;
-  flex-direction: column;
-  padding: 0.625rem 0.625rem 0.875rem;
-}
-
-.afspraakbarberphoto {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  margin-bottom: 0.75rem;
-  overflow: hidden;
-  background: var(--espresso);
-}
-
-.afspraakbarberimage {
-  object-fit: cover;
-  object-position: 50% 22%;
-}
-
-.afspraakbarberany {
-  display: grid;
-  place-items: center;
-  border: 1px dashed var(--linestrong);
-  color: var(--gold);
-}
-
-.afspraakbarberany svg {
-  width: 2.25rem;
-  height: 2.25rem;
-}
-
-.afspraakbarbername {
-  font-family: var(--fontserif);
-  font-size: 1.3125rem;
-  line-height: 1.2;
-}
-
-.afspraakbarberrole {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  color: var(--textsubtle);
-}
-
-.afspraakcheck {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--espresso);
-  opacity: 0;
-  transform: scale(0.85);
-  transition:
-    opacity 0.2s var(--ease),
-    transform 0.2s var(--ease);
-}
-
-.afspraakcheck svg {
-  width: 1rem;
-  height: 1rem;
-}
-
-.afspraakbarber:has(.afspraakradio:checked) .afspraakcheck,
-.afspraakbarber[data-selected] .afspraakcheck {
-  opacity: 1;
-  transform: scale(1);
-}
-
-@media (max-width: 719px) {
-  .afspraakbarbers > :last-child {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    column-gap: 1rem;
-  }
-
-  .afspraakbarbers > :last-child .afspraakbarberphoto {
-    width: 3.5rem;
-    margin-bottom: 0;
-  }
-
-  .afspraakbarbers > :last-child .afspraakbarberrole {
-    flex-basis: 100%;
-    margin-top: -0.25rem;
-    padding-left: 4.5rem;
-  }
-
-  .afspraakbarbers > :last-child .afspraakcheck {
-    top: 50%;
-    margin-top: -0.875rem;
-  }
-}
-
-@media (min-width: 720px) {
-  .afspraakbarbers {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-/* Stap 3 */
-
-.afspraakdatetime {
-  display: grid;
-  gap: 2rem;
-}
-
-.afspraaksublabel {
-  margin-bottom: 0.75rem;
-  padding: 0;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--textmuted);
-}
-
-.afspraakcalendar {
-  max-width: 26rem;
-}
-
-.afspraakcalendarhead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-}
-
-.afspraakmonthtitle {
-  font-family: var(--fontserif);
-  font-size: 1.375rem;
-}
-
-.afspraakmonthbutton {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: 1px solid var(--linestrong);
-  border-radius: var(--radius);
-  color: var(--ivory);
-  transition: border-color 0.2s var(--ease);
-}
-
-.afspraakmonthbutton:hover:not(:disabled) {
-  border-color: var(--gold);
-}
-
-.afspraakmonthbutton:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-.afspraakchevron {
-  width: 1rem;
-  height: 1rem;
-}
-
-.afspraakgrid {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 3px;
-  table-layout: fixed;
-  margin-inline: -3px;
-}
-
-.afspraakgrid th {
-  padding-bottom: 0.375rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--textsubtle);
-}
-
-.afspraakgrid td {
-  padding: 0;
-}
-
-.afspraakday {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 2.75rem;
-  padding: 0;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ivory);
-  transition:
-    border-color 0.15s var(--ease),
-    background-color 0.15s var(--ease);
-}
-
-.afspraakday:not([aria-disabled]) {
-  background: var(--surfaceraised);
-}
-
-.afspraakday:not([aria-disabled]):hover {
-  border-color: var(--gold);
-}
-
-.afspraakday[aria-disabled] {
-  color: rgb(232 221 200 / 0.28);
-  cursor: default;
-}
-
-.afspraakday[data-today]::after {
-  content: "";
-  position: absolute;
-  bottom: 0.3rem;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.afspraakday[data-selected] {
-  background: var(--gold);
-  color: var(--espresso);
-  font-weight: 500;
-}
-
-.afspraakday[data-selected][data-today]::after {
-  background: var(--espresso);
-}
-
-.afspraaktimes {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.afspraakselecteddate {
-  margin-bottom: 0.25rem;
-  font-family: var(--fontserif);
-  font-size: 1.375rem;
-}
-
-.afspraakslotgroup + .afspraakslotgroup {
-  margin-top: 0.25rem;
-}
-
-.afspraakslotgrouplabel {
-  margin: 0.875rem 0 0.5rem;
-  font-size: 0.8125rem;
-  color: var(--textsubtle);
-}
-
-.afspraakslots {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
-  gap: 0.5rem;
-}
-
-.afspraakslot {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.afspraakslot:has(.afspraakradio:checked),
-.afspraakslot[data-selected] {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--espresso);
-  font-weight: 500;
-}
-
-.afspraakhint {
-  margin-top: 0.875rem;
-  font-size: 0.875rem;
-  color: var(--textmuted);
-}
-
-.afspraakselecteddate + .afspraakhint,
-.afspraaksublabel + .afspraakhint {
-  margin-top: 0;
-}
-
-.afspraakinlinebutton {
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (min-width: 860px) {
-  .afspraakdatetime {
-    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-    gap: 3rem;
-  }
-}
-
-/* Stap 4 */
-
-.afspraakdetails {
-  display: grid;
-  gap: 1.75rem;
-}
-
-.afspraaksummary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
-  margin: 0;
-  padding: 1.125rem 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--gold);
-}
-
-.afspraaksummaryrow dt {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--textsubtle);
-}
-
-.afspraaksummaryrow dd {
-  margin: 0.125rem 0 0;
-  font-size: 0.9375rem;
-  color: var(--ivory);
-}
-
-.afspraakfields {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.afspraakdetails .afspraakhint {
-  margin-top: -0.5rem;
-}
-
-@media (min-width: 640px) {
-  .afspraakfields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .afspraakfull {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 860px) {
-  .afspraaksummary {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .afspraakservices {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Navigatie */
-
-.afspraakfooter {
-  display: grid;
-  gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.afspraakactions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.afspraakactions .btn {
-  min-width: 9rem;
-}
-
-.afspraakactions .btnprimary {
-  margin-left: auto;
-}
-
 @media (max-width: 559px) {
-  .afspraakprogress .afspraaksteplabel {
-    display: none;
-  }
-
-  .afspraakprogress li[data-state="current"] .afspraaksteplabel {
-    display: none;
-  }
-
-  .afspraakactions .btn {
-    min-width: 0;
-    padding-inline: 1.125rem;
-  }
-
-  .afspraakactions .btnprimary {
-    flex: 1;
-  }
+  .headerwordmark, .headerctafull { display: none; }
+  .headerctashort { display: inline; }
+  .headercta { padding-inline: 0.875rem; font-size: 0.6875rem; }
+  .dienstitem { grid-template-columns: 1fr auto; gap: 0.25rem 1rem; }
+  .dienstbook { grid-area: 1 / 2 / 3; }
+  .teambook { width: 100%; padding-inline: 0.5rem; letter-spacing: 0.06em; }
+  .afspraaksteplabel { display: none; }
+  .afspraakstepnumber { display: block; }
+  .afspraakoption { gap: 0.5rem; padding: 0.75rem; font-size: 0.9375rem; }
+  .formulier .btn { padding-inline: 1rem; font-size: 0.875rem; }
+  .formulier .btnprimary { flex: auto; min-width: 0; }
+  .contactsubmit { width: 100%; }
+}
+@media (max-width: 380px) {
+  .zaakctatitle, .kapselname { font-size: 1rem; }
+  .zaakctatext, .kapselcaption { padding: 1.5rem 0.5rem 0.5rem; }
 }
 
-/* Bevestiging */
-
-.afspraaksuccess {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  padding-block: clamp(2.5rem, 6vw, 4rem);
-  text-align: center;
-}
-
-.afspraaksuccessicon {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--gold);
-  box-shadow: 0 0 40px -6px rgb(217 164 65 / 0.45);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .afspraaksuccess > * {
-    animation: afspraakstepin 0.7s var(--easeout) backwards;
-  }
-
-  .afspraaksuccess > :nth-child(2) {
-    animation-delay: 0.1s;
-  }
-
-  .afspraaksuccess > :nth-child(3) {
-    animation-delay: 0.2s;
-  }
-
-  .afspraaksuccess > :nth-child(n + 4) {
-    animation-delay: 0.3s;
-  }
-
-  .afspraaksuccessicon {
-    animation-name: afspraakpopin;
-  }
-}
-
-@keyframes afspraakpopin {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-}
-
-.afspraaksuccessicon svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.afspraaksuccesstitle {
-  font-size: clamp(1.875rem, 3.5vw, 2.375rem);
-}
-
-.afspraaksuccesstitle:focus {
-  outline: none;
-}
-
-.afspraaksuccesstext {
-  max-width: 32rem;
-  color: var(--textmuted);
-}
-
-.afspraaksuccess .afspraaksummary {
-  width: 100%;
-  max-width: 44rem;
-  margin-block: 0.5rem;
-  text-align: left;
-}
-
-/* contact */
-.contactsection {
-  background:
-    radial-gradient(45% 45% at 80% 40%, rgb(122 74 34 / 0.14), rgb(122 74 34 / 0)),
-    var(--espresso);
-}
-
-.contactlayout {
-  display: grid;
-  gap: 3rem;
-}
-
-.contactinfo {
-  display: grid;
-  gap: 1.5rem;
-  margin: 0;
-}
-
-.contactinfo dt {
-  margin-bottom: 0.25rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.contactinfo dd {
-  margin: 0;
-  font-size: 1.0625rem;
-}
-
-.contactinfo address {
-  font-style: normal;
-}
-
-.contactlink {
-  text-decoration: underline;
-  text-decoration-color: rgb(217 164 65 / 0.45);
-  text-underline-offset: 4px;
-  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
-}
-
-.contactlink:hover {
-  color: var(--gold);
-  text-decoration-color: var(--gold);
-}
-
-.contacthours li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
-  max-width: 22rem;
-  padding-block: 0.25rem;
-}
-
-.contacthours li span:last-child {
-  color: var(--textmuted);
-  font-variant-numeric: tabular-nums;
-}
-
-.contactformcard {
-  display: grid;
-  gap: 1.5rem;
-  align-content: start;
-  padding: clamp(1.25rem, 3.5vw, 2.25rem);
-  background: linear-gradient(160deg, var(--surfaceraised), var(--surface));
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.9);
-}
-
-.contactformtitle {
-  font-size: 1.625rem;
-}
-
-.contactfields {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.contactsubmit {
-  justify-self: start;
-}
-
-.contactsuccesstitle {
-  font-family: var(--fontserif);
-  font-size: 1.875rem;
-  line-height: 1.2;
-}
-
-.contactsuccesstitle:focus {
-  outline: none;
-}
-
-.contactsuccesstext {
-  color: var(--textmuted);
-}
-
-.contactformcard > .btnoutline {
-  justify-self: start;
-}
-
+/* als er meer naast elkaar past */
 @media (min-width: 640px) {
-  .contactfields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .afspraakbarbers { grid-template: 1fr auto / repeat(4, minmax(0, 1fr)); }
+  .afspraakslots { grid-template-columns: repeat(6, 1fr); }
+  .velden { grid-template-columns: 1fr 1fr; }
+  .kapselitem:first-child .kapselcard { aspect-ratio: 16 / 11; }
+}
+@media (min-width: 900px) {
+  .footergrid { grid-template-columns: 2fr 1.5fr 1fr; }
+  .dienstlayout { grid-template-columns: 5fr 7fr; }
+  .zaakgrid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 15rem; gap: 1rem; }
+  .dienstmedia { display: block; position: relative; margin: 0 1rem 1rem 0; }
+  .dienstmedia::before {
+    content: ""; position: absolute; inset: 1rem -1rem -1rem 1rem;
+    border: 1px solid #d9a44159;
   }
-
-  .contactfull {
-    grid-column: 1 / -1;
-  }
+  .dienstimage { object-position: 30% 50%; }
 }
-
-@media (max-width: 559px) {
-  .contactsubmit {
-    justify-self: stretch;
-  }
-}
-
-@media (min-width: 960px) {
-  .contactlayout {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(3rem, 6vw, 6rem);
-  }
-}
-
-/* kapsels */
-/* Intro */
-
-.kapselintro {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: calc(clamp(22rem, 58vh, 34rem) + var(--headerh));
-  padding-top: var(--headerh);
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.kapselintroimage {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 50% 45%;
-}
-
-.kapselintro::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(to top, var(--espresso) 0%, rgb(11 7 5 / 0.55) 45%, rgb(11 7 5 / 0.35) 100%),
-    linear-gradient(to right, rgb(11 7 5 / 0.6), rgb(11 7 5 / 0) 70%);
-}
-
-.kapselintrocontent {
-  padding-block: 4rem 2.5rem;
-}
-
-.kapseleyebrow {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.kapseltitle {
-  margin-top: 0.5rem;
-  font-size: clamp(3rem, 8vw, 5.5rem);
-  font-weight: 600;
-  line-height: 1;
-}
-
-.kapsellead {
-  max-width: 30rem;
-  margin-top: 1rem;
-  font-size: 1.125rem;
-  color: var(--textmuted);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .kapselintroimage {
-    animation: kapselsettle 3s var(--easeout) backwards;
-  }
-
-  .kapselintrocontent > * {
-    animation: kapselrise 1s var(--easeout) backwards;
-  }
-
-  .kapselintrocontent > :nth-child(2) {
-    animation-delay: 0.12s;
-  }
-
-  .kapselintrocontent > :nth-child(3) {
-    animation-delay: 0.3s;
-  }
-}
-
-@keyframes kapselsettle {
-  from {
-    transform: scale(1.08);
-    filter: brightness(0.6);
-  }
-}
-
-@keyframes kapselrise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-
-/* Galerij */
-
-.kapselgallerysection {
-  padding-top: clamp(2.5rem, 5vw, 4rem);
-}
-
-.kapselgallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.kapselitem:first-child {
-  grid-column: span 2;
-}
-
-.kapselcard {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.95);
-  isolation: isolate;
-}
-
-.kapselitem:first-child .kapselcard {
-  aspect-ratio: 1;
-}
-
-.kapselcard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--line);
-  border-radius: inherit;
-  pointer-events: none;
-  transition: border-color 0.4s var(--ease);
-}
-
-.kapselimage {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 50% 28%;
-  transition:
-    transform 1.4s var(--easeout),
-    filter 0.6s var(--ease);
-  filter: saturate(0.92);
-}
-
-.kapselcard:hover .kapselimage {
-  transform: scale(1.05);
-  filter: saturate(1.05);
-}
-
-.kapselcard:hover::after {
-  border-color: rgb(217 164 65 / 0.6);
-}
-
-.kapselcaption {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  gap: 0.125rem;
-  padding: 3.5rem clamp(0.875rem, 3vw, 1.5rem) clamp(0.875rem, 3vw, 1.375rem);
-  background: linear-gradient(to top, rgb(11 7 5 / 0.92), rgb(11 7 5 / 0.6) 55%, rgb(11 7 5 / 0));
-}
-
-.kapselnumber {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--gold);
-}
-
-.kapselname {
-  font-size: clamp(1.25rem, 3.6vw, 1.875rem);
-  line-height: 1.15;
-}
-
-.kapselbook {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  justify-self: start;
-  min-height: 44px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.kapselbook::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.kapselbook:focus-visible {
-  outline: none;
-}
-
-.kapselcard:has(.kapselbook:focus-visible) {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-.kapselchevron {
-  width: 0.875rem;
-  height: 0.875rem;
-  transition: transform 0.4s var(--easeout);
-}
-
-.kapselcard:hover .kapselchevron {
-  transform: translateX(4px);
-}
-
-@media (min-width: 600px) {
-  .kapselgallery {
-    gap: 1rem;
-  }
-
-  .kapselitem:first-child .kapselcard {
-    aspect-ratio: 16 / 11;
-  }
-}
-
 @media (min-width: 1000px) {
-  .kapselgallery {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 1.25rem;
+  .formuliersectie .container {
+    display: grid; grid-template-columns: 2fr 3fr; align-items: center;
+    max-width: 1180px; gap: 5vw;
   }
+  .teamgrid { grid-template-columns: repeat(4, 1fr); gap: 1.75rem; }
+  .reviewgrid { grid-template-columns: repeat(3, 1fr); }
+  .kapselgallery { grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
+  .kapselitem { grid-column: span 2; }
+  .kapselitem:nth-child(-n+2) { grid-column: span 3; }
+  .kapselitem:nth-child(-n+2) .kapselcard { aspect-ratio: 1; }
+}
 
-  .kapselitem {
-    grid-column: span 2;
+/* alleen animeren als je dat aan hebt staan */
+@keyframes verschijnen {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes uitzoomen {
+  from { transform: scale(1.1); filter: brightness(0.6); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  [data-reveal], .herocontent > *, .kapselintrocontent > *, .headermobilemenu nav {
+    animation: verschijnen 0.9s ease-out var(--revealdelay, 0s) backwards;
   }
-
-  .kapselitem:first-child,
-  .kapselitem:nth-child(2) {
-    grid-column: span 3;
+  .heroimage, .kapselintroimage { animation: uitzoomen 3s ease-out; }
+  .herosubtitle, .kapseltitle { animation-delay: 0.35s; }
+  .herocta, .kapsellead { animation-delay: 0.55s; }
+  .btn, .reviewcard, fieldset label { transition: 0.3s; }
+  .afspraakprogress::before { transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+  .afspraakstep { transition: opacity 0.3s; }
+  .btn:hover, .reviewcard:hover { transform: translateY(-2px); }
+  .teamimage, .zaakimage, .kapselimage { transition: transform 1s, filter 0.5s; }
+  .teamcard:hover img, .zaaktile:hover img, .kapselcard:hover img {
+    transform: scale(1.06); filter: none;
   }
-
-  .kapselitem:first-child .kapselcard,
-  .kapselitem:nth-child(2) .kapselcard {
-    aspect-ratio: 1;
-  }
-}
-
-/* Afsluiting */
-
-.kapselclosing {
-  text-align: center;
-  background: radial-gradient(45% 60% at 50% 55%, rgb(217 164 65 / 0.1), rgb(217 164 65 / 0)), var(--espresso);
-}
-
-.kapselclosingtitle {
-  font-size: clamp(2rem, 4.4vw, 3rem);
-}
-
-.kapselclosingactions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem 1.5rem;
-  margin-top: 2rem;
-}
-
-.kapselcall {
-  color: var(--textmuted);
-  text-decoration: underline;
-  text-decoration-color: rgb(217 164 65 / 0.45);
-  text-underline-offset: 4px;
-  transition: color 0.2s var(--ease);
-}
-
-.kapselcall:hover {
-  color: var(--gold);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kapselcard:hover .kapselimage,
-  .kapselcard:hover .kapselchevron {
-    transform: none;
-  }
-}
-
-.afspraaksteppick {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.afspraakstep {
-  display: none;
-}
-
-#afspraakstep1:checked ~ .afspraakpanel .afspraakstep[data-step="1"],
-#afspraakstep2:checked ~ .afspraakpanel .afspraakstep[data-step="2"],
-#afspraakstep3:checked ~ .afspraakpanel .afspraakstep[data-step="3"],
-#afspraakstep4:checked ~ .afspraakpanel .afspraakstep[data-step="4"] {
-  display: block;
-}
-
-.afspraakstep .afspraakactions {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.afspraaksteplink {
-  cursor: pointer;
-}
-
-.afspraaksteplink:hover {
-  color: var(--gold);
-}
-
-#afspraakstep1:checked ~ .afspraakprogress li:nth-child(1),
-#afspraakstep2:checked ~ .afspraakprogress li:nth-child(-n+2),
-#afspraakstep3:checked ~ .afspraakprogress li:nth-child(-n+3),
-#afspraakstep4:checked ~ .afspraakprogress li:nth-child(-n+4) {
-  border-top-color: var(--gold);
-}
-
-#afspraakstep1:checked ~ .afspraakprogress li:nth-child(1) .afspraaksteplink,
-#afspraakstep2:checked ~ .afspraakprogress li:nth-child(2) .afspraaksteplink,
-#afspraakstep3:checked ~ .afspraakprogress li:nth-child(3) .afspraaksteplink,
-#afspraakstep4:checked ~ .afspraakprogress li:nth-child(4) .afspraaksteplink {
-  color: var(--ivory);
-}
-
-#afspraakstep1:checked ~ .afspraakprogress li:nth-child(1) .afspraakstepnumber,
-#afspraakstep2:checked ~ .afspraakprogress li:nth-child(2) .afspraakstepnumber,
-#afspraakstep3:checked ~ .afspraakprogress li:nth-child(3) .afspraakstepnumber,
-#afspraakstep4:checked ~ .afspraakprogress li:nth-child(4) .afspraakstepnumber {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--espresso);
-}
-
-.afspraakdateinput {
-  max-width: 26rem;
-  color-scheme: dark;
-}
-
-label.btn {
-  cursor: pointer;
 }
